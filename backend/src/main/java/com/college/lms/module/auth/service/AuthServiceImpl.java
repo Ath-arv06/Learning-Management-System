@@ -84,6 +84,7 @@ public class AuthServiceImpl implements AuthService {
         user.setFirstName(request.getFirstName().trim());
         user.setLastName(request.getLastName().trim());
         user.setAuthProvider(AuthProvider.LOCAL);
+        user.setEmailVerified(true);
         user.setRoles(Collections.singleton(role));
 
         User savedUser = userRepository.save(user);

@@ -3,6 +3,7 @@ package com.college.lms.module.auth.controller;
 import com.college.lms.common.security.UserPrincipal;
 import com.college.lms.module.auth.dto.*;
 import com.college.lms.module.auth.service.AuthService;
+import com.college.lms.module.auth.service.OtpService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,15 +14,31 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/v1/auth")
-@Tag(name = "Authentication", description = "Endpoints for user registration, login, token rotation, and sessions")
+@Tag(name = "Authentication", description = "Endpoints for user registration, login, OTP verification, token rotation, and sessions")
 public class AuthController {
 
     private final AuthService authService;
+    private final OtpService otpService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, OtpService otpService) {
         this.authService = authService;
+        this.otpService = otpService;
+    }
+
+    @PostMapping("/send-otp")
+    @Operation(summary = "Send 6-digit email verification OTP", description = "Sends an OTP code to the user's real email address")
+    public ResponseEntity<Map<String, Object>> sendOtp(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(otpService.sendRegistrationOtp(body.get("email")));
+    }
+
+    @PostMapping("/verify-otp")
+    @Operation(summary = "Verify 6-digit email OTP", description = "Validates the OTP code sent to the user's email")
+    public ResponseEntity<Map<String, Object>> verifyOtp(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(otpService.verifyOtp(body.get("email"), body.get("otp")));
     }
 
     @PostMapping("/register")
