@@ -61,8 +61,8 @@ public class SecurityConfig {
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Public Health & Documentation Endpoints
-                        .requestMatchers("/api/v1/health", "/api/v1/health/**").permitAll()
+                        // Public Health, Servlet Diagnostics & Documentation Endpoints
+                        .requestMatchers("/api/v1/health", "/api/v1/health/**", "/api/v1/servlet/status").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/info").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         // Public Auth & Certificate Verification Endpoints

@@ -2,7 +2,10 @@
 
 A professional, secure, scalable, and modular **University Learning Management System** built for modern colleges and higher education institutions.
 
-Designed with clean architecture, strict role separation, enterprise-grade security, and server-orchestrated **Google Gemini AI** learning assistance.
+Designed with clean architecture, strict role separation, enterprise-grade security, Jakarta Servlet + Spring Boot 3.4 backend, MySQL 8.4 relational database with Flyway migrations, and server-orchestrated **Google Gemini AI** learning assistance.
+
+🌐 **Live Cloud Deployment**: [https://learning-management-system-production-7f26ad00.up.railway.app](https://learning-management-system-production-7f26ad00.up.railway.app)  
+📊 **Review 2 Presentation**: [docs/Review_2_Presentation.pdf](docs/Review_2_Presentation.pdf) (Interactive deck: [docs/Review_2_Presentation.html](docs/Review_2_Presentation.html))
 
 ---
 
@@ -10,59 +13,103 @@ Designed with clean architecture, strict role separation, enterprise-grade secur
 
 The system features three distinct, role-dedicated portals:
 
-### 1. 👨‍🎓 Student Portal
-- **Academic Dashboard**: Cumulative GPA, total credits earned, enrolled courses, and upcoming deadlines.
+### 1. 👨‍🎓 Student Portal (`/student`)
+- **Academic Dashboard**: Cumulative GPA, total credits earned, enrolled courses, attendance rate, and upcoming deadlines.
 - **Classroom Player**: Streaming video lectures, lecture notes, downloadable PDFs, and lesson completion tracking.
-- **Assessments**: Assignment submission (file upload + repository links) and timed quizzes with instant grading.
-- **AI Learning Assistant**: Context-aware questions answered strictly from enrolled course materials.
-- **Academic Records**: Transcript, course grade breakdown, attendance monitoring, and verified certificates.
+- **Assessments & Assignments**: Assignment submission (solution notes + repository links), timed quizzes with auto-grading, and rubric feedback.
+- **Schedule & Grades**: Interactive weekly timetable, academic notices, and course-wise grade breakdown.
+- **Certificates & Discussions**: Cryptographically verified SHA-256 completion certificates and course discussion forums.
+- **AI Learning Assistant**: Context-aware Gemini AI tutor grounded in enrolled course materials.
 
-### 2. 👩‍🏫 Instructor Portal
-- **Curriculum Studio**: Modular course builder (Sections, Lessons, Videos, PDF slides).
-- **Evaluation Queue**: Split-screen grading view with rubric scoring and AI-drafted feedback suggestions.
-- **Examination Builder**: Timed quiz creator with multi-format question banks and AI question generator.
-- **Attendance & Analytics**: Session attendance recording, gradebook exports, and at-risk student alerts.
+### 2. 👩‍🏫 Instructor Portal (`/instructor`)
+- **Curriculum Studio**: Modular course structure (Modules, Lessons, Videos, PDF slides) and course announcement publisher.
+- **Evaluation Queue**: Split-screen grading view with rubric scoring and written feedback.
+- **Attendance & Analytics**: Session attendance register (`PRESENT` / `LATE` / `ABSENT`), grade distribution histograms, and at-risk student alerts.
+- **AI Teaching Assistant**: Automated quiz question generator with pedagogical explanations.
 
-### 3. 🛡️ Administrator Portal
-- **Institutional Governance**: Department hierarchies, academic terms, and semester schedules.
-- **Identity & Access Management**: Bulk user import (CSV/Excel), role assignments, and account status controls.
-- **System Telemetry & Audit**: Real-time security audit trails, database migration monitoring, and health status.
+### 3. 🛡️ Administrator Portal (`/admin`)
+- **Institutional Governance**: University departments, course directory, academic terms (`FALL-2025`, `SPRING-2026`, `FALL-2026`), and institutional announcements.
+- **Identity & Access Management**: User directory across Students, Instructors, and Administrators with role/status controls.
+- **System Telemetry & Audit**: Live health status, Flyway schema migration history (`V1`–`V9`), and demo security audit logs.
 
 ---
 
-## 🛠️ Technology Stack
+## 🏗️ Project Structure
+
+```text
+Learning-Management-System/
+├── backend/                          # Java 21 + Spring Boot 3.4.0 + Jakarta Servlet API
+│   ├── Dockerfile                    # Multi-stage Maven + Eclipse Temurin 21 JRE image
+│   ├── pom.xml                       # Dependencies (Web, Security, JPA, Flyway, MySQL, JWT, Bucket4j)
+│   └── src/
+│       ├── main/java/com/college/lms/
+│       │   ├── OptOutLmsApplication.java
+│       │   ├── common/
+│       │   │   ├── config/           # SecurityConfig (CORS/CSP/Headers), ServletConfig, FlywayRepairConfig
+│       │   │   ├── security/         # JwtAuthenticationFilter (OncePerRequestFilter), JwtTokenProvider
+│       │   │   ├── servlet/          # LmsDiagnosticServlet (explicit Jakarta HttpServlet)
+│       │   │   └── util/             # CookieUtils (HttpOnly, Secure, SameSite)
+│       │   └── module/               # Domain modules: auth, user, department, student, instructor,
+│       │                             # admin, course, ai, communication, certificate, portal, health
+│       ├── main/resources/
+│       │   ├── application.yml / application-dev.yml / application-prod.yml
+│       │   └── db/migration/         # Flyway SQL migrations V1__... through V9__...
+│       └── test/java/com/college/lms/# JUnit 5 unit & security test suites (15/15 passing)
+├── frontend/                         # React 19 + TypeScript + Vite + Tailwind CSS
+│   ├── Dockerfile                    # Multi-stage Node 22 build + Nginx 1.27 Alpine
+│   ├── nginx.conf                    # Security headers & SPA routing
+│   └── src/
+│       ├── App.tsx                   # Role-protected routing (/student/*, /instructor/*, /admin/*)
+│       ├── lib/api-client.ts         # Axios client with credentials & base URL normalization
+│       └── features/                 # Modular UI: auth, student, instructor, admin, course,
+│                                     # quiz, attendance, ai, communication, certificate
+├── docs/                             # Architecture, SRS, ERD, API, Security & Review 2 Presentation
+├── docker-compose.yml                # Full-stack orchestration (MySQL 8.4 + Backend + Frontend)
+└── DEVELOPMENT_STATUS.md             # Phase-by-phase implementation & verification log
+```
+
+---
+
+## 🛠️ Technology Stack & Database Connectivity
 
 | Component | Technology | Description |
 | :--- | :--- | :--- |
-| **Backend** | Java 21 LTS, Spring Boot 3.4.x | Modular clean architecture, Spring Security 6, Spring Data JPA |
-| **Database** | MySQL 8.4 LTS | 3NF normalized schema, InnoDB, Flyway automated migrations |
-| **Frontend** | React 19, TypeScript, Vite | Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form, Zod |
-| **AI Gateway** | Google Gemini API | Server-brokered Q&A, AI grading assistance, question generation |
-| **Security** | JWT in HttpOnly Cookies | SameSite=Strict, BCrypt, Apache Tika MIME validation, Bucket4j |
-| **Testing** | JUnit 5, Mockito, Playwright | Unit, integration, security boundary, and E2E test suites |
-| **DevOps** | Docker & Docker Compose | Multi-container orchestration (DB, Backend, Frontend) |
+| **Backend & Servlets** | Java 21 LTS, Spring Boot 3.4.0, Embedded Tomcat | Jakarta `HttpServlet` (`LmsDiagnosticServlet`), `DispatcherServlet`, `OncePerRequestFilter` |
+| **Database & Pool** | MySQL 8.4 LTS, HikariCP | 3NF normalized schema, InnoDB, Flyway automated migrations (`V1`–`V9`) |
+| **Data Access** | Spring Data JPA (Hibernate 6) & `JdbcTemplate` | Entity repositories + optimized institutional/reporting queries |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS | Responsive 3-portal UI, Recharts analytics, Lucide icons |
+| **AI Gateway** | Google Gemini API | Server-brokered Q&A and faculty question generation |
+| **Security** | JWT in HttpOnly Cookies | `SameSite=None; Secure` (prod), BCrypt(12), CSP, CORS origin enforcement |
+| **Testing** | JUnit 5, Spring Test | 15 automated unit & controller tests (`mvn test`) |
+| **DevOps** | Docker & Docker Compose, Railway | Multi-container deployment |
 
 ---
 
 ## 📚 Project Documentation
 
-Detailed architecture specifications are available in the [`docs/`](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs) directory:
+Detailed architecture specifications are available in the [`docs/`](docs) directory:
 
-- 📄 [Software Requirements Specification (SRS)](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/SRS.md)
-- 🏗️ [System Architecture](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/ARCHITECTURE.md)
-- 🗄️ [Database Design Specification](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/DATABASE_DESIGN.md)
-- 📊 [Entity-Relationship Diagram (ERD)](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/ER_DIAGRAM.md)
-- 🔌 [REST API Documentation](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/API_DOCUMENTATION.md)
-- 🎨 [UI/UX Design System](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/UI_UX_DESIGN.md)
-- 🔒 [Security Architecture & Policies](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/SECURITY.md)
-- 🗺️ [Development Roadmap (12 Phases)](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/DEVELOPMENT_ROADMAP.md)
-- 🧪 [Testing Strategy](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/TESTING_STRATEGY.md)
-- 🚀 [Deployment & Operations Guide](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/docs/DEPLOYMENT.md)
-- 📋 [Current Development Status](file:///c:/Users/sriva/OneDrive/Desktop/Learning%20Management%20System/DEVELOPMENT_STATUS.md)
+- 📊 [Review 2 Presentation (PDF)](docs/Review_2_Presentation.pdf) | [Interactive HTML Slides](docs/Review_2_Presentation.html)
+- 📄 [Software Requirements Specification (SRS)](docs/SRS.md)
+- 🏗️ [System Architecture](docs/ARCHITECTURE.md)
+- 🗄️ [Database Design Specification](docs/DATABASE_DESIGN.md)
+- 📊 [Entity-Relationship Diagram (ERD)](docs/ER_DIAGRAM.md)
+- 🔌 [REST API Documentation](docs/API_DOCUMENTATION.md)
+- 🎨 [UI/UX Design System](docs/UI_UX_DESIGN.md)
+- 🔒 [Security Architecture & Policies](docs/SECURITY.md)
+- 🗺️ [Development Roadmap (12 Phases)](docs/DEVELOPMENT_ROADMAP.md)
+- 🧪 [Testing Strategy](docs/TESTING_STRATEGY.md)
+- 🚀 [Deployment & Operations Guide](docs/DEPLOYMENT.md)
+- 📋 [Current Development Status](DEVELOPMENT_STATUS.md)
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## 🚀 Quick Start & Requirements
+
+### Prerequisites
+- **Java**: JDK 21+
+- **Node.js**: Node 20+ & npm
+- **Database**: MySQL 8.4+ (or Docker Desktop)
 
 ### 1. Database Setup
 Ensure MySQL 8.4 is running locally, then execute:
@@ -87,14 +134,19 @@ docker compose up --build -d
 ```
 - **Frontend**: `http://localhost:3000`
 - **Backend API & Swagger**: `http://localhost:8080/swagger-ui.html`
+- **Jakarta Servlet Diagnostics**: `http://localhost:8080/api/v1/servlet/status`
 
-### 4. Local Development (Without Docker)
+### 4. Local Development & Testing
 ```bash
-# Backend
+# Run Backend Tests (15 JUnit 5 tests)
+cd backend && ./mvnw test
+
+# Start Backend Server
 cd backend && ./mvnw spring-boot:run
 
-# Frontend
-cd frontend && npm install && npm run dev
+# Build & Run Frontend
+cd frontend && npm install && npm run build
+cd frontend && npm run dev
 ```
 
 ---

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opt-Out University LMS — Review 2 Presentation</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 48px 60px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 0 auto 24px auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    @media print {
+      body { background: #ffffff; }
+      .slide { margin: 0; box-shadow: none; }
+    }
+    .slide.dark {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+      color: #f8fafc;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+    .slide.dark .header-bar { border-color: rgba(255,255,255,0.15); }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+    .slide.dark .tag {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+    }
+    h1 { font-size: 46px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: 30px; font-weight: 800; color: #0f172a; letter-spacing: -0.01em; }
+    .slide.dark h2 { color: #ffffff; }
+    h3 { font-size: 17px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+    p, li { font-size: 15px; line-height: 1.55; color: #475569; }
+    .slide.dark p, .slide.dark li { color: #cbd5e1; }
+    .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card.indigo { background: #eef2ff; border-color: #c7d2fe; }
+    .card.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .card.purple { background: #faf5ff; border-color: #e9d5ff; }
+    .card.amber { background: #fffbeb; border-color: #fde68a; }
+    .slide.dark .card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .kpi-num { font-size: 34px; font-weight: 800; color: #4f46e5; margin-bottom: 4px; }
+    .card.emerald .kpi-num { color: #059669; }
+    .card.purple .kpi-num { color: #7c3aed; }
+    .card.amber .kpi-num { color: #d97706; }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 13px;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .slide.dark code { background: rgba(255,255,255,0.14); color: #e0e7ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      margin-top: 20px;
+    }
+    .slide.dark .footer-bar { border-color: rgba(255,255,255,0.12); color: #94a3b8; }
+    .arch-box {
+      border: 2px solid #6366f1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .arrow { text-align: center; font-size: 20px; color: #6366f1; font-weight: 800; align-self: center; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide dark">
+    <div class="header-bar">
+      <span class="tag">Project Review 2</span>
+      <span style="font-size:13px; color:#cbd5e1;">Java Web &amp; Database Engineering</span>
+    </div>
+    <div class="content" style="gap: 20px;">
+      <div style="max-width: 920px;">
+        <p style="color:#a5b4fc; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; font-size:13px; margin-bottom:10px;">
+          Enterprise Academic Platform
+        </p>
+        <h1>Opt-Out University<br/>Learning Management System</h1>
+        <p style="font-size:19px; margin-top:16px; color:#e2e8f0;">
+          Project Structure, 3NF MySQL Database Design, Jakarta Servlet &amp; Spring Boot Connectivity, and Responsive 3-Portal UI/UX
+        </p>
+      </div>
+      <div class="grid-3" style="margin-top: 20px;">
+        <div class="card">
+          <div style="font-size:12px; color:#a5b4fc; font-weight:700; text-transform:uppercase;">Backend Stack</div>
+          <div style="font-size:16px; font-weight:700; margin-top:6px;">Java 21 • Spring Boot 3.4 • Jakarta Servlet</div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; color:#a5b4fc; font-weight:700; text-transform:uppercase;">Database &amp; Migrations</div>
+          <div style="font-size:16px; font-weight:700; margin-top:6px;">MySQL 8.4 LTS • HikariCP • Flyway V1–V9</div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px; color:#a5b4fc; font-weight:700; text-transform:uppercase;">Frontend &amp; Cloud</div>
+          <div style="font-size:16px; font-weight:700; margin-top:6px;">React 19 • TypeScript • Tailwind • Railway</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>GitHub: github.com/Ath-arv06/Learning-Management-System</span>
+      <span>Live: learning-management-system-production-7f26ad00.up.railway.app</span>
+      <span>Slide 1 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & OBJECTIVES -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Problem Statement &amp; Review 2 Objectives</h2>
+      <span class="tag">01 • Overview</span>
+    </div>
+    <div class="content grid-2">
+      <div class="card indigo">
+        <h3>Challenges Addressed</h3>
+        <ul>
+          <li>Fragmented tools for lectures, assignments, attendance, and grading across university departments.</li>
+          <li>Lack of strict role isolation between Students, Instructors, and Administrators.</li>
+          <li>Manual verification of academic completion certificates and transcripts.</li>
+          <li>Need for grounded, syllabus-aware AI study assistance without exposing API keys client-side.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Review 2 Deliverables Achieved</h3>
+        <ul>
+          <li><strong>Modular Project Structure</strong>: Clean separation of <code>backend/</code>, <code>frontend/</code>, <code>docs/</code>, and Docker manifests.</li>
+          <li><strong>Normalized Database Design</strong>: 20+ relational tables in 3NF managed via Flyway <code>V1</code>–<code>V9</code>.</li>
+          <li><strong>Live Database Connectivity</strong>: MySQL 8.4 + HikariCP + Spring Data JPA + <code>JdbcTemplate</code> + Jakarta <code>HttpServlet</code>.</li>
+          <li><strong>Responsive UI/UX</strong>: Three visually distinct, role-guarded portals built with React 19 &amp; Tailwind CSS.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Opt-Out University LMS</span>
+      <span>Slide 2 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PROJECT STRUCTURE & ARCHITECTURE -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Project Structure &amp; System Architecture</h2>
+      <span class="tag">02 • Architecture</span>
+    </div>
+    <div class="content" style="gap: 22px;">
+      <div style="display:grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; align-items:center;">
+        <div class="arch-box" style="border-color:#2563eb; background:#eff6ff;">
+          React 19 + TS<br/><span style="font-weight:400; font-size:12px; color:#475569;">Vite • Tailwind • Axios</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="arch-box" style="border-color:#4f46e5; background:#eef2ff;">
+          Tomcat Servlet<br/><span style="font-weight:400; font-size:12px; color:#475569;">Filter • HttpServlet • MVC</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="arch-box" style="border-color:#7c3aed; background:#faf5ff;">
+          Spring Services<br/><span style="font-weight:400; font-size:12px; color:#475569;">Auth • Portal • AI • Certs</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="arch-box" style="border-color:#059669; background:#ecfdf5;">
+          MySQL 8.4 LTS<br/><span style="font-weight:400; font-size:12px; color:#475569;">HikariCP • Flyway V1–V9</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Backend Modular Packages (<code>com.college.lms</code>)</h3>
+          <ul>
+            <li><code>common/config</code>: <code>SecurityConfig</code>, <code>ServletConfig</code>, <code>FlywayRepairConfig</code></li>
+            <li><code>common/servlet</code>: <code>LmsDiagnosticServlet</code> (Jakarta <code>HttpServlet</code>)</li>
+            <li><code>common/security</code>: <code>JwtAuthenticationFilter</code>, <code>JwtTokenProvider</code></li>
+            <li><code>module/*</code>: <code>auth</code>, <code>student</code>, <code>instructor</code>, <code>admin</code>, <code>course</code>, <code>portal</code>, <code>ai</code>, <code>communication</code>, <code>certificate</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Frontend Feature Modules (<code>frontend/src</code>)</h3>
+          <ul>
+            <li><code>features/auth</code>: Cookie-based <code>AuthContext</code>, <code>LoginPage</code>, <code>RegisterPage</code></li>
+            <li><code>features/student</code>: Dashboard, Courses, Assignments, Schedule, Grades</li>
+            <li><code>features/instructor</code>: Dashboard, Grading Queue, Curriculum, Attendance, Analytics</li>
+            <li><code>features/admin</code>: Dashboard, User Directory, Governance, Audit Logs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Clean Modular Architecture</span>
+      <span>Slide 3 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SERVLET & SECURITY IMPLEMENTATION -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Jakarta Servlet &amp; Security Implementation</h2>
+      <span class="tag">03 • Servlets &amp; Security</span>
+    </div>
+    <div class="content grid-2">
+      <div class="card indigo">
+        <h3>Servlet Container &amp; Filters</h3>
+        <ul>
+          <li><strong>Explicit Jakarta <code>HttpServlet</code></strong>: <code>LmsDiagnosticServlet</code> extends <code>HttpServlet</code> (<code>doGet</code>), registered via <code>ServletRegistrationBean</code> at <code>/api/v1/servlet/status</code>, reporting container info and live MySQL connection count.</li>
+          <li><strong>Security Filter Chain</strong>: <code>JwtAuthenticationFilter</code> extends <code>OncePerRequestFilter</code> to extract and validate JWTs from <code>HttpOnly</code> cookies on every request.</li>
+          <li><strong>Spring <code>DispatcherServlet</code></strong>: Routes REST endpoints across 11 modular controllers with RFC-style error handling.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Enterprise Security Policies</h3>
+        <ul>
+          <li><strong>Stateless JWT in HttpOnly Cookies</strong>: Zero tokens stored in <code>localStorage</code>; production uses <code>SameSite=None; Secure; HttpOnly</code>.</li>
+          <li><strong>Password Hashing</strong>: <code>BCryptPasswordEncoder(12)</code> with salted hashes.</li>
+          <li><strong>RBAC Method Guards</strong>: <code>@PreAuthorize</code> enforces <code>ROLE_STUDENT</code>, <code>ROLE_INSTRUCTOR</code>, and <code>ROLE_ADMIN</code> boundaries.</li>
+          <li><strong>HTTP Security Headers</strong>: <code>X-Frame-Options: DENY</code>, <code>Content-Security-Policy</code>, <code>Referrer-Policy</code>, and strict CORS origin patterns.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Servlet API + Spring Security 6</span>
+      <span>Slide 4 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: DATABASE DESIGN (3NF) -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Relational Database Design (MySQL 8.4 — 3NF)</h2>
+      <span class="tag">04 • Database Schema</span>
+    </div>
+    <div class="content" style="gap: 16px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Migration</th>
+            <th>Domain Module</th>
+            <th>Core Tables Created</th>
+            <th>Key Relationships</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>V1</code></td>
+            <td>Identity &amp; Depts</td>
+            <td><code>users</code>, <code>roles</code>, <code>user_roles</code>, <code>departments</code>, <code>student_profiles</code>, <code>instructor_profiles</code></td>
+            <td>Many-to-Many roles; 1:1 profiles</td>
+          </tr>
+          <tr>
+            <td><code>V2–V3</code></td>
+            <td>Courses &amp; Grading</td>
+            <td><code>courses</code>, <code>course_enrollments</code>, <code>course_instructors</code>, <code>assignments</code>, <code>assignment_submissions</code></td>
+            <td>Unique <code>(course_id, student_id)</code></td>
+          </tr>
+          <tr>
+            <td><code>V4–V5</code></td>
+            <td>Curriculum &amp; Quizzes</td>
+            <td><code>course_modules</code>, <code>lessons</code>, <code>lesson_materials</code>, <code>quizzes</code>, <code>quiz_questions</code>, <code>student_quiz_attempts</code></td>
+            <td>Cascade delete on course hierarchy</td>
+          </tr>
+          <tr>
+            <td><code>V6–V8</code></td>
+            <td>Operations &amp; Certs</td>
+            <td><code>attendance_sessions</code>, <code>attendance_records</code>, <code>discussion_threads</code>, <code>notifications</code>, <code>certificates</code></td>
+            <td>UUID + SHA-256 verification hash</td>
+          </tr>
+          <tr>
+            <td><code>V9</code></td>
+            <td>Governance &amp; Seed</td>
+            <td><code>academic_terms</code>, <code>announcements</code>, <code>timetable_slots</code>, <code>demo_audit_logs</code></td>
+            <td>8+ courses, 7 depts, 5 DBMS modules</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid-3">
+        <div class="card emerald"><div class="kpi-num">20+</div><p>Normalized InnoDB Tables (UTF8MB4)</p></div>
+        <div class="card indigo"><div class="kpi-num">9</div><p>Versioned Flyway SQL Migrations</p></div>
+        <div class="card purple"><div class="kpi-num">3NF</div><p>Strict FK Integrity &amp; Indexing</p></div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Full ERD documented in docs/ER_DIAGRAM.md</span>
+      <span>Slide 5 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: DATABASE CONNECTIVITY -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Database Connectivity &amp; Persistence Layer</h2>
+      <span class="tag">05 • DB Integration</span>
+    </div>
+    <div class="content grid-2">
+      <div class="card">
+        <h3>Connection Pooling &amp; Migrations</h3>
+        <ul>
+          <li><strong>Driver &amp; Pool</strong>: <code>com.mysql.cj.jdbc.Driver</code> managed by <strong>HikariCP</strong> (max pool size 15–20, connection timeout 20s).</li>
+          <li><strong>Automated Schema Sync</strong>: <code>FlywayRepairConfig</code> executes <code>flyway.repair()</code> followed by <code>flyway.migrate()</code> on boot so schema state is always consistent.</li>
+          <li><strong>Schema Validation</strong>: <code>spring.jpa.hibernate.ddl-auto=validate</code> guarantees Java JPA entities match MySQL column types exactly.</li>
+        </ul>
+      </div>
+      <div class="card indigo">
+        <h3>Dual Data-Access Strategy</h3>
+        <ul>
+          <li><strong>Spring Data JPA (25+ Repositories)</strong>: Clean CRUD, derived queries, and <code>JOIN FETCH</code> queries for entities like <code>User</code>, <code>Course</code>, <code>Certificate</code>, and <code>Quiz</code>.</li>
+          <li><strong>Spring <code>JdbcTemplate</code></strong>: High-performance relational joins in <code>PortalDataController</code> and <code>LmsDiagnosticServlet</code> for timetables, conflict detection, grades, and reporting.</li>
+          <li><strong>Environment Profiles</strong>: Separate <code>application-dev.yml</code> (local MySQL) and <code>application-prod.yml</code> (Railway Cloud MySQL).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Verified Live MySQL Connectivity on Railway</span>
+      <span>Slide 6 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: UI/UX DESIGN & RESPONSIVENESS -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>UI/UX Design Principles &amp; Responsiveness</h2>
+      <span class="tag">06 • UI/UX Design</span>
+    </div>
+    <div class="content grid-3">
+      <div class="card indigo">
+        <h3>Student Portal Theme</h3>
+        <p><strong>Indigo &amp; Clean White</strong> palette optimized for readability, study focus, progress bars, and interactive classroom playback.</p>
+      </div>
+      <div class="card" style="background:#0f172a; color:#f8fafc; border-color:#334155;">
+        <h3 style="color:#ffffff;">Instructor Portal Theme</h3>
+        <p style="color:#cbd5e1;"><strong>Dark Slate Sidebar</strong> distinguishing faculty workflows: split-screen grading, attendance registers, and analytics.</p>
+      </div>
+      <div class="card purple">
+        <h3>Administrator Portal Theme</h3>
+        <p><strong>Slate &amp; Institutional Purple</strong> emphasizing governance, user directory controls, term calendars, and audit telemetry.</p>
+      </div>
+      <div class="card" style="grid-column: span 3;">
+        <h3>Responsive &amp; Accessible Frontend Architecture</h3>
+        <div class="grid-4" style="margin-top:10px;">
+          <div><strong>Responsive Grid</strong><br/><span style="font-size:13px; color:#64748b;">Tailwind CSS breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>)</span></div>
+          <div><strong>Protected Routing</strong><br/><span style="font-size:13px; color:#64748b;">Role-based <code>ProtectedRoute</code> guards</span></div>
+          <div><strong>Live Feedback</strong><br/><span style="font-size:13px; color:#64748b;">Loading skeletons, modals &amp; validation alerts</span></div>
+          <div><strong>Data Visualization</strong><br/><span style="font-size:13px; color:#64748b;">Recharts histograms &amp; KPI cards</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>React 19 + TypeScript + Tailwind CSS</span>
+      <span>Slide 7 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: STUDENT PORTAL -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Student Portal — Functional Modules</h2>
+      <span class="tag">07 • Student Experience</span>
+    </div>
+    <div class="content grid-2">
+      <div class="card">
+        <h3>Core Academic Workflows</h3>
+        <ul>
+          <li><strong>Academic Dashboard</strong>: GPA, credits, attendance %, enrolled courses, and upcoming deadlines.</li>
+          <li><strong>My Courses &amp; Classroom</strong>: 8+ university courses (DSA, DBMS, OS, Networks, Java, AI, Math, SE) with video player, PDFs, and lesson completion tracking.</li>
+          <li><strong>Assignments &amp; Quizzes</strong>: Filterable coursework, submission modal (notes + repo link), timed quiz runner with instant scoring.</li>
+        </ul>
+      </div>
+      <div class="card indigo">
+        <h3>Schedule, Records &amp; AI</h3>
+        <ul>
+          <li><strong>Schedule &amp; Calendar</strong>: Interactive weekday timetable (lectures, labs, tutorials) and academic notices.</li>
+          <li><strong>Grades &amp; Transcript</strong>: Course-wise assignment averages, quiz scores, and credit progress.</li>
+          <li><strong>Certificates &amp; Discussions</strong>: SHA-256 verifiable digital certificates with print/PDF export, plus course Q&amp;A threads.</li>
+          <li><strong>AI Tutor</strong>: Grounded Google Gemini study companion.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>All views backed by live MySQL endpoints</span>
+      <span>Slide 8 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: INSTRUCTOR & ADMIN PORTALS -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Instructor &amp; Administrator Portals</h2>
+      <span class="tag">08 • Faculty &amp; Governance</span>
+    </div>
+    <div class="content grid-2">
+      <div class="card">
+        <h3>Instructor Portal (<code>/instructor</code>)</h3>
+        <ul>
+          <li><strong>Faculty Dashboard</strong>: Teaching KPIs, assigned courses, capacity tracking, and pending reviews.</li>
+          <li><strong>Evaluation Queue</strong>: Split-screen submission viewer with numeric scoring and rubric feedback publishing.</li>
+          <li><strong>Curriculum &amp; Notices</strong>: Module overview and course announcement broadcaster.</li>
+          <li><strong>Attendance &amp; Analytics</strong>: P/L/A session register, grade distribution charts, and at-risk student alerts.</li>
+          <li><strong>AI Question Generator</strong>: Creates MCQ items by topic and difficulty.</li>
+        </ul>
+      </div>
+      <div class="card purple">
+        <h3>Administrator Portal (<code>/admin</code>)</h3>
+        <ul>
+          <li><strong>Institutional Dashboard</strong>: Live student/faculty/course/department counts and system telemetry.</li>
+          <li><strong>User Directory</strong>: Searchable directory across Student, Instructor, and Admin roles.</li>
+          <li><strong>Governance Hub</strong>: 7 University Departments, full Course Directory, Academic Terms (Fall 2025, Spring 2026, Fall 2026), and Global Notice Broadcaster.</li>
+          <li><strong>Timetable Conflict Check &amp; Audit Logs</strong>: Room-overlap validation and labeled <code>[DEMO]</code> audit stream.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Strict Role Separation Enforced</span>
+      <span>Slide 9 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CODE QUALITY, TESTING & DEVOPS -->
+  <section class="slide">
+    <div class="header-bar">
+      <h2>Code Quality, Automated Testing &amp; Deployment</h2>
+      <span class="tag">09 • Quality &amp; Testing</span>
+    </div>
+    <div class="content" style="gap: 20px;">
+      <div class="grid-3">
+        <div class="card emerald">
+          <div class="kpi-num">15 / 15</div>
+          <p><strong>Backend JUnit 5 Tests Passing</strong><br/>Auth, JWT, Student, Instructor, Admin, Course, Quiz, Attendance, AI, Communication &amp; Certificates.</p>
+        </div>
+        <div class="card indigo">
+          <div class="kpi-num">1,677</div>
+          <p><strong>Frontend Modules Compiled</strong><br/>Strict TypeScript (<code>tsc -b</code>) + Vite 6 production bundle with zero warnings/errors.</p>
+        </div>
+        <div class="card amber">
+          <div class="kpi-num">3 Containers</div>
+          <p><strong>Docker &amp; Cloud Ready</strong><br/><code>docker-compose.yml</code> (MySQL 8.4 + Spring Boot + Nginx) &amp; live Railway deployment.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Engineering &amp; Code Quality Standards</h3>
+        <ul>
+          <li>Clean modular packages, Javadoc documentation, DTO separation, and centralized exception handling.</li>
+          <li>No plaintext secrets committed (<code>.env</code> ignored; environment variables injected at runtime).</li>
+          <li>Idempotent Flyway migrations (<code>INSERT IGNORE</code>, <code>IF NOT EXISTS</code>) safe across fresh and existing databases.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Verified via mvn test &amp; npm run build</span>
+      <span>Slide 10 / 11</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: INNOVATION & CONCLUSION -->
+  <section class="slide dark">
+    <div class="header-bar">
+      <span class="tag">10 • Innovation &amp; Links</span>
+      <span style="font-size:13px; color:#cbd5e1;">Review 2 Submission</span>
+    </div>
+    <div class="content" style="gap: 22px;">
+      <h2>Innovation, Extra Effort &amp; Live Access</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color:#c7d2fe;">Key Innovations Beyond Baseline</h3>
+          <ul>
+            <li><strong>Cryptographic Certificates</strong>: SHA-256 verification hash + public UUID verification endpoint.</li>
+            <li><strong>Server-Orchestrated Gemini AI</strong>: Grounded Student Tutor &amp; Faculty Question Generator.</li>
+            <li><strong>Live Cloud Hosting</strong>: Deployed full-stack on Railway with MySQL 8.4 &amp; automated CI/CD from GitHub.</li>
+            <li><strong>Timetable Conflict Engine</strong>: Server-side SQL overlap detection for rooms and schedules.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="color:#c7d2fe;">Repository &amp; Live Links</h3>
+          <ul>
+            <li><strong>GitHub Repository</strong>:<br/><code>https://github.com/Ath-arv06/Learning-Management-System</code></li>
+            <li><strong>Live Web Application</strong>:<br/><code>https://learning-management-system-production-7f26ad00.up.railway.app</code></li>
+            <li><strong>Live Servlet Status Endpoint</strong>:<br/><code>/api/v1/servlet/status</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>Thank You — Questions &amp; Live Demo</span>
+      <span>Slide 11 / 11</span>
+    </div>
+  </section>
+
+</body>
+</html>
