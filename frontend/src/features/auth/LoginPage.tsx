@@ -41,21 +41,19 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#EEF2F9] flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-slate-200/80">
-        {/* Left Navy Hero Panel */}
-        <div className="md:col-span-5 bg-gradient-to-br from-[#0F1D42] via-[#15285B] to-[#1D3982] text-white p-8 flex flex-col justify-between relative overflow-hidden">
+        {/* Left Soft Ice-Blue Hero Panel */}
+        <div className="md:col-span-5 bg-gradient-to-br from-[#E8F0FE] via-[#DBEAFE] to-[#EFF6FF] text-[#0F1D42] p-8 flex flex-col justify-between relative overflow-hidden border-r border-blue-100">
           <div className="relative z-10">
             <div className="flex flex-col items-center text-center mt-2">
-              <div className="bg-white rounded-2xl px-4 py-2.5 shadow-lg mb-2">
-                <img src="/logo.png" alt="Opt-Out LMS" className="h-12 w-auto object-contain" />
-              </div>
-              <span className="text-[11px] text-blue-200 tracking-wide mt-1">Learn • Practice • Grow</span>
+              <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2" />
+              <span className="text-[11px] font-semibold text-blue-700 tracking-wide mt-1">Learn • Practice • Grow</span>
             </div>
 
             <div className="mt-10">
-              <h1 className="text-2xl font-extrabold leading-snug">
+              <h1 className="text-2xl font-extrabold leading-snug text-[#0F1D42]">
                 Your Learning Journey Starts Here
               </h1>
-              <p className="text-xs text-blue-100/80 mt-3 leading-relaxed">
+              <p className="text-xs text-slate-600 mt-3 leading-relaxed">
                 Access courses, submit assignments, track academic progress, and achieve more.
               </p>
             </div>

@@ -41,13 +41,11 @@ export const StudentLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F4F7FC] flex">
-      {/* Deep Navy Sidebar */}
-      <aside className="w-60 bg-[#0F1D42] text-slate-300 flex flex-col fixed inset-y-0 z-30 shadow-xl">
+      {/* Cool Ice-Blue Sidebar */}
+      <aside className="w-60 bg-gradient-to-b from-[#E8F0FE] to-[#F1F5FD] text-[#0F1D42] border-r border-blue-200/70 flex flex-col fixed inset-y-0 z-30 shadow-sm">
         {/* Brand */}
-        <div className="h-16 px-4 flex items-center border-b border-white/10">
-          <div className="bg-white rounded-xl px-2.5 py-1.5 flex items-center justify-center shadow-sm">
-            <img src="/logo.png" alt="Opt-Out LMS" className="h-7 w-auto object-contain" />
-          </div>
+        <div className="h-20 px-5 flex items-center border-b border-blue-200/60">
+          <img src="/logo.png" alt="Opt-Out LMS" className="h-11 w-auto object-contain" />
         </div>
 
         {/* Navigation Links */}
@@ -58,21 +56,21 @@ export const StudentLayout: React.FC = () => {
               to={item.path}
               end={item.end}
               className={({ isActive }) =>
-                `flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-150 ${
                   isActive
-                    ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-600/25'
-                    : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                    : 'text-[#1E293B] hover:bg-blue-100/70 hover:text-[#0F1D42]'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <div className="flex items-center space-x-3">
-                    <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-blue-700'}`} />
                     <span>{item.name}</span>
                   </div>
                   {item.badge && (
-                    <span className="text-[10px] bg-blue-400/25 text-blue-200 font-bold px-2 py-0.5 rounded-full">
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-blue-600/15 text-blue-700'}`}>
                       {item.badge}
                     </span>
                   )}
@@ -83,12 +81,12 @@ export const StudentLayout: React.FC = () => {
         </div>
 
         {/* Logout */}
-        <div className="p-3 border-t border-white/10">
+        <div className="p-3 border-t border-blue-200/60">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition"
+            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1E293B] hover:bg-rose-100/70 hover:text-rose-700 transition"
           >
-            <LogOut className="w-4 h-4 text-slate-400" />
+            <LogOut className="w-4 h-4 text-slate-600" />
             <span>Logout</span>
           </button>
         </div>
