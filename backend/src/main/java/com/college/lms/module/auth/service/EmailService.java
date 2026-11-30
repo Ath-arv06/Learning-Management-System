@@ -1,5 +1,6 @@
 package com.college.lms.module.auth.service;
 
+import com.college.lms.common.exception.BadRequestException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -105,12 +106,14 @@ public class EmailService {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 log.error("Brevo API error ({}): {}", response.statusCode(), response.body());
-                throw new RuntimeException("Brevo email delivery failed with status " + response.statusCode());
+                throw new BadRequestException("Brevo email error (" + response.statusCode() + "): " + response.body());
             }
             log.info("Sent verification OTP email via Brevo API to {}", toEmail);
+        } catch (BadRequestException ex) {
+            throw ex;
         } catch (Exception ex) {
             log.error("Failed to send OTP via Brevo API to {}: {}", toEmail, ex.getMessage());
-            throw new RuntimeException("Unable to send verification email via Brevo.", ex);
+            throw new BadRequestException("Unable to send verification email via Brevo: " + ex.getMessage());
         }
     }
 
