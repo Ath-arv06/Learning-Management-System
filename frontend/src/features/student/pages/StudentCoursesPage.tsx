@@ -81,8 +81,8 @@ export const StudentCoursesPage: React.FC = () => {
             onClick={() => setCategory(cat)}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition ${
               category === cat
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                ? 'bg-gradient-to-r from-[#355C7D] to-[#C06C84] text-white shadow-sm'
+                : 'bg-white text-[#355C7D] border border-[#F8B195]/50 hover:bg-[#F8B195]/15'
             }`}
           >
             {cat === 'ALL' ? 'All' : cat}
@@ -135,7 +135,7 @@ export const StudentCoursesPage: React.FC = () => {
                 {enrolledInfo ? (
                   <Link
                     to={`/student/courses/${course.id}`}
-                    className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition"
+                    className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#355C7D] to-[#6C5B7B] text-white text-xs font-bold hover:opacity-95 transition"
                   >
                     Enter Classroom →
                   </Link>
@@ -143,7 +143,7 @@ export const StudentCoursesPage: React.FC = () => {
                   <button
                     onClick={() => handleEnroll(course.id)}
                     disabled={enrollingId === course.id}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition disabled:opacity-60"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#F67280] text-white text-xs font-bold hover:bg-[#C06C84] transition disabled:opacity-60"
                   >
                     {enrollingId === course.id ? 'Enrolling...' : 'Enroll Now'}
                   </button>

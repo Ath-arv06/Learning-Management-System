@@ -35,13 +35,13 @@ export const InstructorLayout: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4F7FC] flex">
+    <div className="min-h-screen bg-[#FDF8F6] flex">
       {/* Sidebar Navigation */}
-      <aside className="w-64 bg-gradient-to-b from-[#E8F0FE] to-[#F1F5FD] text-[#0F1D42] border-r border-blue-200/70 flex flex-col fixed inset-y-0 z-30 shadow-sm">
+      <aside className="w-64 bg-gradient-to-b from-[#F8B195]/30 via-[#FDF2EE] to-[#F3E7EE] text-[#355C7D] border-r border-[#F8B195]/50 flex flex-col fixed inset-y-0 z-30 shadow-sm">
         {/* Brand */}
-        <div className="h-20 px-5 flex items-center justify-between border-b border-blue-200/60">
+        <div className="h-20 px-5 flex items-center justify-between border-b border-[#F8B195]/40">
           <img src="/logo.png" alt="Opt-Out LMS" className="h-10 w-auto object-contain" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">Faculty</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#C06C84] bg-[#F8B195]/25 px-2 py-0.5 rounded-full">Faculty</span>
         </div>
 
         {/* Navigation Links */}

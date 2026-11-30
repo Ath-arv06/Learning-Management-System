@@ -60,21 +60,21 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#EEF2F9] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-slate-200/80">
-        {/* Left Soft Ice-Blue Hero Panel */}
-        <div className="md:col-span-5 bg-gradient-to-br from-[#E8F0FE] via-[#DBEAFE] to-[#EFF6FF] text-[#0F1D42] p-8 flex flex-col justify-between relative overflow-hidden border-r border-blue-100">
+    <div className="min-h-screen bg-gradient-to-br from-[#F8B195]/25 via-[#FDF8F6] to-[#355C7D]/15 flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-[#F8B195]/40">
+        {/* Left Warm Peach-Blush Hero Panel */}
+        <div className="md:col-span-5 bg-gradient-to-br from-[#F8B195]/45 via-[#F67280]/20 to-[#FFF6F3] text-[#355C7D] p-8 flex flex-col justify-between relative overflow-hidden border-r border-[#F8B195]/40">
           <div className="relative z-10">
             <div className="flex flex-col items-center text-center mt-2">
               <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2" />
-              <span className="text-[11px] font-semibold text-blue-700 tracking-wide mt-1">Learn • Practice • Grow</span>
+              <span className="text-[11px] font-bold text-[#C06C84] tracking-wide mt-1">Learn • Practice • Grow</span>
             </div>
 
             <div className="mt-10">
-              <h1 className="text-2xl font-extrabold leading-snug text-[#0F1D42]">
+              <h1 className="text-2xl font-extrabold leading-snug text-[#355C7D]">
                 Build Your Future with LMS
               </h1>
-              <p className="text-xs text-slate-600 mt-3 leading-relaxed">
+              <p className="text-xs text-[#6C5B7B] mt-3 leading-relaxed">
                 Verify your real email address with a 6-digit OTP to join our university learning platform.
               </p>
             </div>
@@ -82,14 +82,14 @@ export const RegisterPage: React.FC = () => {
 
           <div className="relative z-10 mt-8 flex justify-center">
             <svg viewBox="0 0 260 130" className="w-56 h-28 drop-shadow-md">
-              <rect x="35" y="102" width="190" height="10" rx="5" fill="#1E3A8A" opacity="0.2" />
-              <rect x="65" y="26" width="120" height="74" rx="8" fill="#0F172A" stroke="#60A5FA" strokeWidth="2.5" />
-              <rect x="73" y="34" width="104" height="58" rx="4" fill="#1E40AF" />
-              <circle cx="125" cy="63" r="14" fill="#3B82F6" opacity="0.5" />
+              <rect x="35" y="102" width="190" height="10" rx="5" fill="#6C5B7B" opacity="0.2" />
+              <rect x="65" y="26" width="120" height="74" rx="8" fill="#355C7D" stroke="#F67280" strokeWidth="2.5" />
+              <rect x="73" y="34" width="104" height="58" rx="4" fill="#6C5B7B" />
+              <circle cx="125" cy="63" r="14" fill="#F67280" opacity="0.85" />
               <polygon points="121,57 121,69 133,63" fill="#FFFFFF" />
-              <path d="M52 100 L198 100 L188 108 L62 108 Z" fill="#93C5FD" />
-              <rect x="192" y="76" width="38" height="10" rx="2" fill="#3B82F6" />
-              <rect x="195" y="88" width="38" height="10" rx="2" fill="#60A5FA" />
+              <path d="M52 100 L198 100 L188 108 L62 108 Z" fill="#C06C84" />
+              <rect x="192" y="76" width="38" height="10" rx="2" fill="#F67280" />
+              <rect x="195" y="88" width="38" height="10" rx="2" fill="#F8B195" />
             </svg>
           </div>
         </div>
@@ -97,10 +97,10 @@ export const RegisterPage: React.FC = () => {
         {/* Right White Form Panel */}
         <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <div className="text-center mb-6">
-            <h2 className="text-2xl font-extrabold text-slate-900">
+            <h2 className="text-2xl font-extrabold text-[#355C7D]">
               {step === 'DETAILS' ? 'Create Account' : 'Verify Your Email'}
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-[#6C5B7B] mt-1">
               {step === 'DETAILS' ? 'Start your learning journey' : `Enter the 6-digit code sent to ${email}`}
             </p>
           </div>
@@ -222,7 +222,7 @@ export const RegisterPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition shadow-md shadow-blue-600/20 disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#355C7D] via-[#6C5B7B] to-[#C06C84] hover:opacity-95 transition shadow-md shadow-[#355C7D]/25 disabled:opacity-60"
                 >
                   {loading ? 'Sending Verification OTP...' : 'Send Verification OTP'}
                 </button>
@@ -246,7 +246,7 @@ export const RegisterPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || otp.length < 6}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 transition shadow-md shadow-blue-600/20 disabled:opacity-60"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#355C7D] via-[#6C5B7B] to-[#C06C84] hover:opacity-95 transition shadow-md shadow-[#355C7D]/25 disabled:opacity-60"
               >
                 {loading ? 'Verifying & Creating Account...' : 'Verify OTP & Register'}
               </button>

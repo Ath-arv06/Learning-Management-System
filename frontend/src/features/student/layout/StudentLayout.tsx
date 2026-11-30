@@ -40,11 +40,11 @@ export const StudentLayout: React.FC = () => {
   const initials = `${user?.firstName?.[0] || 'S'}${user?.lastName?.[0] || ''}`.toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#F4F7FC] flex">
-      {/* Cool Ice-Blue Sidebar */}
-      <aside className="w-60 bg-gradient-to-b from-[#E8F0FE] to-[#F1F5FD] text-[#0F1D42] border-r border-blue-200/70 flex flex-col fixed inset-y-0 z-30 shadow-sm">
+    <div className="min-h-screen bg-[#FDF8F6] flex">
+      {/* Warm Peach-Dusk Sidebar */}
+      <aside className="w-60 bg-gradient-to-b from-[#F8B195]/30 via-[#FDF2EE] to-[#F3E7EE] text-[#355C7D] border-r border-[#F8B195]/50 flex flex-col fixed inset-y-0 z-30 shadow-sm">
         {/* Brand */}
-        <div className="h-20 px-5 flex items-center border-b border-blue-200/60">
+        <div className="h-20 px-5 flex items-center border-b border-[#F8B195]/40">
           <img src="/logo.png" alt="Opt-Out LMS" className="h-11 w-auto object-contain" />
         </div>
 
@@ -58,19 +58,19 @@ export const StudentLayout: React.FC = () => {
               className={({ isActive }) =>
                 `flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-150 ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-                    : 'text-[#1E293B] hover:bg-blue-100/70 hover:text-[#0F1D42]'
+                    ? 'bg-gradient-to-r from-[#355C7D] to-[#6C5B7B] text-white shadow-md shadow-[#355C7D]/20'
+                    : 'text-[#355C7D] hover:bg-[#F8B195]/25 hover:text-[#2A4A65]'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <div className="flex items-center space-x-3">
-                    <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-blue-700'}`} />
+                    <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#C06C84]'}`} />
                     <span>{item.name}</span>
                   </div>
                   {item.badge && (
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-blue-600/15 text-blue-700'}`}>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-[#F67280] text-white' : 'bg-[#F67280]/15 text-[#C06C84]'}`}>
                       {item.badge}
                     </span>
                   )}
@@ -81,12 +81,12 @@ export const StudentLayout: React.FC = () => {
         </div>
 
         {/* Logout */}
-        <div className="p-3 border-t border-blue-200/60">
+        <div className="p-3 border-t border-[#F8B195]/40">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1E293B] hover:bg-rose-100/70 hover:text-rose-700 transition"
+            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#355C7D] hover:bg-[#F67280]/15 hover:text-[#F67280] transition"
           >
-            <LogOut className="w-4 h-4 text-slate-600" />
+            <LogOut className="w-4 h-4 text-[#C06C84]" />
             <span>Logout</span>
           </button>
         </div>
@@ -95,33 +95,33 @@ export const StudentLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="pl-60 flex-1 flex flex-col min-h-screen">
         {/* Top Header Bar */}
-        <header className="h-16 bg-white border-b border-slate-200/80 sticky top-0 z-20 px-8 flex items-center justify-between">
+        <header className="h-16 bg-white/90 backdrop-blur-md border-b border-[#F8B195]/30 sticky top-0 z-20 px-8 flex items-center justify-between">
           <div className="relative w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#C06C84] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search courses..."
-              className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-slate-400"
+              className="w-full pl-10 pr-4 py-2 text-sm bg-[#FDF8F6] border border-[#F8B195]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F67280]/25 focus:border-[#C06C84] transition-all placeholder:text-slate-400"
             />
           </div>
 
           <div className="flex items-center space-x-4">
-            <div className="hidden sm:flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full border border-blue-200/60">
+            <div className="hidden sm:flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 bg-[#F8B195]/20 text-[#355C7D] rounded-full border border-[#F8B195]/50">
               <span>Spring 2026 Term</span>
             </div>
 
             <button
               onClick={() => navigate('/student/schedule')}
               title="Notifications & Notices"
-              className="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-colors"
+              className="relative p-2 text-[#6C5B7B] hover:text-[#355C7D] hover:bg-[#F8B195]/20 rounded-xl transition-colors"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-600 rounded-full"></span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F67280] rounded-full"></span>
             </button>
 
             <button
               onClick={() => navigate('/student/profile')}
-              className="w-9 h-9 rounded-full bg-[#0F1D42] text-white flex items-center justify-center font-bold text-xs shadow-sm hover:bg-blue-600 transition"
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#355C7D] to-[#C06C84] text-white flex items-center justify-center font-bold text-xs shadow-sm hover:opacity-90 transition"
               title={user?.fullName || 'Profile'}
             >
               {initials}

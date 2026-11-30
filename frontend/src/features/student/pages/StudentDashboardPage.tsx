@@ -74,12 +74,12 @@ export const StudentDashboardPage: React.FC = () => {
       </div>
 
       {/* Hero Banner (Dream Big. Learn More.) */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] rounded-3xl p-7 sm:p-8 text-white shadow-lg shadow-blue-600/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#355C7D] via-[#6C5B7B] to-[#F67280] rounded-3xl p-7 sm:p-8 text-white shadow-lg shadow-[#355C7D]/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="relative z-10 max-w-xl">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Dream Big. Learn More.
           </h2>
-          <p className="text-blue-100 text-sm mt-2 leading-relaxed">
+          <p className="text-[#FDF2EE] text-sm mt-2 leading-relaxed">
             Explore courses and enhance your skills. You are enrolled in{' '}
             <span className="font-bold text-white">{data.activeCoursesCount} courses</span> in{' '}
             {data.programName} (Semester {data.semester}).
@@ -87,13 +87,13 @@ export const StudentDashboardPage: React.FC = () => {
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               to="/student/courses"
-              className="inline-flex items-center px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-50 transition shadow-sm"
+              className="inline-flex items-center px-5 py-2.5 bg-white text-[#355C7D] font-bold text-xs rounded-xl hover:bg-[#FDF2EE] transition shadow-sm"
             >
               Browse Courses
             </Link>
             <Link
               to="/student/ai-assistant"
-              className="inline-flex items-center px-5 py-2.5 bg-white/15 text-white font-semibold text-xs rounded-xl hover:bg-white/25 transition border border-white/20"
+              className="inline-flex items-center px-5 py-2.5 bg-white/15 text-white font-semibold text-xs rounded-xl hover:bg-white/25 transition border border-white/25"
             >
               Ask AI Tutor
             </Link>
@@ -104,54 +104,54 @@ export const StudentDashboardPage: React.FC = () => {
         <div className="hidden md:block relative z-10 shrink-0">
           <svg viewBox="0 0 180 120" className="w-44 h-28">
             <rect x="20" y="92" width="140" height="8" rx="4" fill="#FFFFFF" opacity="0.25" />
-            <rect x="45" y="25" width="90" height="62" rx="8" fill="#0F172A" stroke="#93C5FD" strokeWidth="2" />
-            <rect x="52" y="32" width="76" height="48" rx="4" fill="#1D4ED8" />
-            <circle cx="90" cy="56" r="11" fill="#FFFFFF" opacity="0.25" />
+            <rect x="45" y="25" width="90" height="62" rx="8" fill="#355C7D" stroke="#F8B195" strokeWidth="2" />
+            <rect x="52" y="32" width="76" height="48" rx="4" fill="#6C5B7B" />
+            <circle cx="90" cy="56" r="11" fill="#F67280" opacity="0.85" />
             <polygon points="87,51 87,61 96,56" fill="#FFFFFF" />
           </svg>
         </div>
-        <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+        <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-[#F8B195]/20 blur-3xl pointer-events-none" />
       </div>
 
       {/* 4 KPI Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
-          <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+        <div className="bg-white rounded-2xl p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-[#355C7D]/10 text-[#355C7D] flex items-center justify-center shrink-0">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Enrolled Courses</p>
-            <h3 className="text-2xl font-extrabold text-slate-900">{data.activeCoursesCount}</h3>
+            <p className="text-xs font-medium text-[#6C5B7B]">Enrolled Courses</p>
+            <h3 className="text-2xl font-extrabold text-[#355C7D]">{data.activeCoursesCount}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        <div className="bg-white rounded-2xl p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-[#6C5B7B]/10 text-[#6C5B7B] flex items-center justify-center shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Completed</p>
-            <h3 className="text-2xl font-extrabold text-slate-900">{completedCount}</h3>
+            <p className="text-xs font-medium text-[#6C5B7B]">Completed</p>
+            <h3 className="text-2xl font-extrabold text-[#355C7D]">{completedCount}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
-          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+        <div className="bg-white rounded-2xl p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-[#C06C84]/15 text-[#C06C84] flex items-center justify-center shrink-0">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Upcoming</p>
-            <h3 className="text-2xl font-extrabold text-slate-900">{data.upcomingDeadlines?.length || 0}</h3>
+            <p className="text-xs font-medium text-[#6C5B7B]">Upcoming</p>
+            <h3 className="text-2xl font-extrabold text-[#355C7D]">{data.upcomingDeadlines?.length || 0}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
-          <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+        <div className="bg-white rounded-2xl p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-[#F67280]/15 text-[#F67280] flex items-center justify-center shrink-0">
             <Star className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-xs font-medium text-slate-500">Avg. Progress</p>
-            <h3 className="text-2xl font-extrabold text-slate-900">{avgProgress}%</h3>
+            <p className="text-xs font-medium text-[#6C5B7B]">Avg. Progress</p>
+            <h3 className="text-2xl font-extrabold text-[#355C7D]">{avgProgress}%</h3>
           </div>
         </div>
       </div>
