@@ -39,14 +39,11 @@ export const AdminLayout: React.FC = () => {
       {/* Sidebar Navigation */}
       <aside className="w-64 bg-[#0F1D42] text-slate-300 border-r border-white/10 flex flex-col fixed inset-y-0 z-30 shadow-xl">
         {/* Brand */}
-        <div className="h-16 px-6 flex items-center border-b border-white/10 space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-600/30">
-            <ShieldCheck className="w-5 h-5" />
+        <div className="h-16 px-4 flex items-center justify-between border-b border-white/10">
+          <div className="bg-white rounded-xl px-2.5 py-1.5 flex items-center justify-center shadow-sm">
+            <img src="/logo.png" alt="Opt-Out LMS" className="h-7 w-auto object-contain" />
           </div>
-          <div>
-            <span className="font-extrabold text-white text-base tracking-tight">LMS</span>
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-blue-300">Admin Portal</span>
-          </div>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300">Admin</span>
         </div>
 
         {/* Navigation Links */}

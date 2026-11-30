@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { apiClient } from '../../lib/api-client';
-import { GraduationCap, User, Mail, Lock, Building, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { User, Mail, Lock, Building, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { AuthResponse } from '../../types/auth';
 
 export const RegisterPage: React.FC = () => {
@@ -45,11 +45,10 @@ export const RegisterPage: React.FC = () => {
         <div className="md:col-span-5 bg-gradient-to-br from-[#0F1D42] via-[#15285B] to-[#1D3982] text-white p-8 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
             <div className="flex flex-col items-center text-center mt-2">
-              <div className="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center mb-3 shadow-lg">
-                <GraduationCap className="w-8 h-8 text-blue-300" />
+              <div className="bg-white rounded-2xl px-4 py-2.5 shadow-lg mb-2">
+                <img src="/logo.png" alt="Opt-Out LMS" className="h-12 w-auto object-contain" />
               </div>
-              <span className="text-2xl font-extrabold tracking-tight">LMS</span>
-              <span className="text-[11px] text-blue-200 tracking-wide mt-0.5">Learn • Practice • Grow</span>
+              <span className="text-[11px] text-blue-200 tracking-wide mt-1">Learn • Practice • Grow</span>
             </div>
 
             <div className="mt-10">
