@@ -39,7 +39,13 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FBF4F1] via-[#F7EFF4] to-[#EFF3F7] flex items-center justify-center p-4 sm:p-6">
+    <div
+      className="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center p-4 sm:p-6"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.35)), url('https://www.systecgroup.com/wp-content/gallery/library-shelving/tall_library_shelving.jpg')"
+      }}
+    >
       <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-[#E8DCE0]">
         {/* Left Muted Sunset-Mist Hero Panel */}
         <div className="md:col-span-5 bg-gradient-to-b from-[#F8B195]/25 via-[#C06C84]/15 to-[#355C7D]/20 text-[#355C7D] p-8 flex flex-col justify-between relative overflow-hidden border-r border-[#F0E2E5]">
