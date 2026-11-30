@@ -59,9 +59,22 @@ interface BackendHealth {
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, loading: authLoading, logout } = useAuth();
   const [health, setHealth] = useState<BackendHealth | null>(null);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      const roles = user.roles || [];
+      if (roles.includes('ROLE_ADMIN')) {
+        navigate('/admin', { replace: true });
+      } else if (roles.includes('ROLE_INSTRUCTOR')) {
+        navigate('/instructor', { replace: true });
+      } else {
+        navigate('/student', { replace: true });
+      }
+    }
+  }, [authLoading, user, navigate]);
 
   useEffect(() => {
     apiClient
