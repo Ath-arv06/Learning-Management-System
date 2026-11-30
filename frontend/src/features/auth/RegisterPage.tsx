@@ -60,21 +60,21 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F8B195] via-[#C06C84] to-[#355C7D] flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-white/30">
-        {/* Left 5-Stop Sunset Hero Panel */}
-        <div className="md:col-span-5 bg-gradient-to-b from-[#F8B195] via-[#C06C84] via-55% to-[#355C7D] text-white p-8 flex flex-col justify-between relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#FBF4F1] via-[#F7EFF4] to-[#EFF3F7] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-[#E8DCE0]">
+        {/* Left Muted Sunset-Mist Hero Panel */}
+        <div className="md:col-span-5 bg-gradient-to-b from-[#F8B195]/25 via-[#C06C84]/15 to-[#355C7D]/20 text-[#355C7D] p-8 flex flex-col justify-between relative overflow-hidden border-r border-[#F0E2E5]">
           <div className="relative z-10">
             <div className="flex flex-col items-center text-center mt-2">
-              <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2 drop-shadow-sm" />
-              <span className="text-[11px] font-bold text-[#355C7D] tracking-wide mt-1">Learn • Practice • Grow</span>
+              <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2" />
+              <span className="text-[11px] font-semibold text-[#6C5B7B] tracking-wide mt-1">Learn • Practice • Grow</span>
             </div>
 
             <div className="mt-10">
-              <h1 className="text-2xl font-extrabold leading-snug text-white drop-shadow-sm">
+              <h1 className="text-2xl font-extrabold leading-snug text-[#355C7D]">
                 Build Your Future with LMS
               </h1>
-              <p className="text-xs text-white/90 mt-3 leading-relaxed">
+              <p className="text-xs text-[#6C5B7B] mt-3 leading-relaxed">
                 Verify your real email address with a 6-digit OTP to join our university learning platform.
               </p>
             </div>
@@ -222,7 +222,7 @@ export const RegisterPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#355C7D] via-[#6C5B7B] to-[#C06C84] hover:opacity-95 transition shadow-md shadow-[#355C7D]/25 disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-[#355C7D] hover:bg-[#2B4B66] transition shadow-md shadow-[#355C7D]/15 disabled:opacity-60"
                 >
                   {loading ? 'Sending Verification OTP...' : 'Send Verification OTP'}
                 </button>
@@ -246,7 +246,7 @@ export const RegisterPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || otp.length < 6}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#355C7D] via-[#6C5B7B] to-[#C06C84] hover:opacity-95 transition shadow-md shadow-[#355C7D]/25 disabled:opacity-60"
+                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-[#355C7D] hover:bg-[#2B4B66] transition shadow-md shadow-[#355C7D]/15 disabled:opacity-60"
               >
                 {loading ? 'Verifying & Creating Account...' : 'Verify OTP & Register'}
               </button>
