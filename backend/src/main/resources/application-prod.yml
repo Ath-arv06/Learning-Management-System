@@ -31,6 +31,10 @@ spring:
             enable: true
 
 app:
+  brevo:
+    api-key: ${BREVO_API_KEY:}
+    sender-email: ${BREVO_SENDER_EMAIL:noreply@optout-lms.edu}
+    sender-name: ${BREVO_SENDER_NAME:Opt-Out University LMS}
   cookie:
     secure: ${COOKIE_SECURE:true}
   jwt:

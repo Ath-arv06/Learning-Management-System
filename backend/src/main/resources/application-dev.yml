@@ -34,6 +34,10 @@ spring:
             enable: true
 
 app:
+  brevo:
+    api-key: ${BREVO_API_KEY:}
+    sender-email: ${BREVO_SENDER_EMAIL:noreply@optout-lms.edu}
+    sender-name: ${BREVO_SENDER_NAME:Opt-Out University LMS}
   jwt:
     secret: ${JWT_SECRET:c2VjdXJlX2xvbmdfcmFuZG9tX2tleV9mb3Jfb3B0b3V0X2xtc18yMDI2X3VuaXZlcnNpdHlfcGxhdGZvcm1fc2VjcmV0IQ==}
     access-token-expiration-ms: 900000 # 15 minutes
