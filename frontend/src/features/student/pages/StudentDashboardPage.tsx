@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { apiClient } from '../../../lib/api-client';
 import { StudentDashboardData } from '../types';
 import {
   BookOpen,
-  Award,
-  CalendarCheck,
-  Clock,
+  CheckCircle2,
+  Calendar,
+  Star,
   ArrowRight,
-  Sparkles,
-  ChevronRight,
-  TrendingUp,
+  Clock,
   AlertCircle
 } from 'lucide-react';
 
@@ -19,243 +18,219 @@ export const StudentDashboardPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    apiClient.get<StudentDashboardData>('/student/dashboard')
-      .then((res) => {
-        setData(res.data);
-      })
+    apiClient
+      .get<StudentDashboardData>('/student/dashboard')
+      .then((res) => setData(res.data))
       .catch((err) => {
         console.error('Failed to load student dashboard:', err);
         setError('Unable to load your live academic dashboard data. Please try again.');
       })
-      .finally(() => {
-        setLoading(false);
-      });
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-24 space-y-4">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-sm font-medium text-slate-500">Loading your academic metrics & courses...</p>
+        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-sm font-medium text-slate-500">Loading your academic metrics &amp; courses...</p>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="bg-red-50 border border-red-200 text-red-700 p-6 rounded-2xl flex items-center space-x-3">
+      <div className="bg-rose-50 border border-rose-200 text-rose-700 p-6 rounded-2xl flex items-center space-x-3">
         <AlertCircle className="w-6 h-6 shrink-0" />
         <div>
-          <h3 className="font-semibold text-red-900">Dashboard Loading Error</h3>
+          <h3 className="font-semibold text-rose-900">Dashboard Loading Error</h3>
           <p className="text-sm">{error || 'An unexpected error occurred.'}</p>
         </div>
       </div>
     );
   }
 
+  const courses = data.enrolledCourses || [];
+  const avgProgress = courses.length
+    ? Math.round(courses.reduce((acc, c) => acc + Number(c.progressPercentage || 0), 0) / courses.length)
+    : 0;
+  const completedCount = courses.filter((c) => Number(c.progressPercentage) >= 100).length;
+  const firstName = data.studentName?.split(' ')[0] || 'Student';
+
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Welcome Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-900 rounded-3xl p-8 text-white shadow-xl shadow-indigo-950/10">
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-indigo-200 mb-4 border border-white/10">
-            <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-            <span>Opt-Out University Academic Portal</span>
-          </div>
-          <h1 className="text-3xl font-extrabold tracking-tight mb-2">
-            Welcome back, {data.studentName}!
-          </h1>
-          <p className="text-indigo-200 text-sm leading-relaxed mb-6">
-            You are enrolled in <span className="font-semibold text-white">{data.activeCoursesCount} courses</span> for Semester {data.semester}. Keep up the great pace towards graduation!
+    <div className="space-y-7 max-w-7xl mx-auto">
+      {/* Greeting */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          Welcome back, {firstName}! 👋
+        </h1>
+        <div className="flex items-center space-x-2 text-xs text-slate-500">
+          <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">
+            ID: {data.studentIdNumber}
+          </span>
+          <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">
+            GPA: {data.cumulativeGpa?.toFixed(2) || '3.85'}
+          </span>
+        </div>
+      </div>
+
+      {/* Hero Banner (Dream Big. Learn More.) */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#7C3AED] rounded-3xl p-7 sm:p-8 text-white shadow-lg shadow-blue-600/15 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="relative z-10 max-w-xl">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Dream Big. Learn More.
+          </h2>
+          <p className="text-blue-100 text-sm mt-2 leading-relaxed">
+            Explore courses and enhance your skills. You are enrolled in{' '}
+            <span className="font-bold text-white">{data.activeCoursesCount} courses</span> in{' '}
+            {data.programName} (Semester {data.semester}).
           </p>
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="px-3 py-1 bg-white/15 rounded-lg border border-white/10 font-medium">
-              ID: {data.studentIdNumber}
-            </span>
-            <span className="px-3 py-1 bg-white/15 rounded-lg border border-white/10 font-medium">
-              Program: {data.programName}
-            </span>
-            <span className="px-3 py-1 bg-emerald-500/20 text-emerald-200 rounded-lg border border-emerald-500/30 font-semibold">
-              Status: Good Standing
-            </span>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/student/courses"
+              className="inline-flex items-center px-5 py-2.5 bg-white text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-50 transition shadow-sm"
+            >
+              Browse Courses
+            </Link>
+            <Link
+              to="/student/ai-assistant"
+              className="inline-flex items-center px-5 py-2.5 bg-white/15 text-white font-semibold text-xs rounded-xl hover:bg-white/25 transition border border-white/20"
+            >
+              Ask AI Tutor
+            </Link>
           </div>
         </div>
 
-        {/* Decorative background circle */}
-        <div className="absolute right-0 top-0 -mt-10 -mr-10 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Clean SVG Study Illustration */}
+        <div className="hidden md:block relative z-10 shrink-0">
+          <svg viewBox="0 0 180 120" className="w-44 h-28">
+            <rect x="20" y="92" width="140" height="8" rx="4" fill="#FFFFFF" opacity="0.25" />
+            <rect x="45" y="25" width="90" height="62" rx="8" fill="#0F172A" stroke="#93C5FD" strokeWidth="2" />
+            <rect x="52" y="32" width="76" height="48" rx="4" fill="#1D4ED8" />
+            <circle cx="90" cy="56" r="11" fill="#FFFFFF" opacity="0.25" />
+            <polygon points="87,51 87,61 96,56" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-3xl pointer-events-none" />
       </div>
 
-      {/* 4 Stat Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Cumulative GPA</p>
-            <h3 className="text-2xl font-bold text-slate-900 mt-1">{data.cumulativeGpa?.toFixed(2) || '3.85'}</h3>
-            <p className="text-[11px] text-emerald-600 font-medium flex items-center mt-1">
-              <TrendingUp className="w-3 h-3 mr-1" /> Top 10% of cohort
-            </p>
+      {/* 4 KPI Stat Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <BookOpen className="w-5 h-5" />
           </div>
-          <div className="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <Award className="w-6 h-6" />
+          <div>
+            <p className="text-xs font-medium text-slate-500">Enrolled Courses</p>
+            <h3 className="text-2xl font-extrabold text-slate-900">{data.activeCoursesCount}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Courses</p>
-            <h3 className="text-2xl font-bold text-slate-900 mt-1">{data.activeCoursesCount}</h3>
-            <p className="text-[11px] text-slate-500 mt-1">Full-time enrollment</p>
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-            <BookOpen className="w-6 h-6" />
+          <div>
+            <p className="text-xs font-medium text-slate-500">Completed</p>
+            <h3 className="text-2xl font-extrabold text-slate-900">{completedCount}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Attendance Rate</p>
-            <h3 className="text-2xl font-bold text-slate-900 mt-1">{data.overallAttendanceRate}%</h3>
-            <p className="text-[11px] text-emerald-600 font-medium mt-1">Exceeds 75% requirement</p>
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+            <Calendar className="w-5 h-5" />
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <CalendarCheck className="w-6 h-6" />
+          <div>
+            <p className="text-xs font-medium text-slate-500">Upcoming</p>
+            <h3 className="text-2xl font-extrabold text-slate-900">{data.upcomingDeadlines?.length || 0}</h3>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Tasks</p>
-            <h3 className="text-2xl font-bold text-slate-900 mt-1">{data.upcomingDeadlinesCount}</h3>
-            <p className="text-[11px] text-amber-600 font-medium mt-1">Due within 7 days</p>
+        <div className="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center space-x-4">
+          <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+            <Star className="w-5 h-5" />
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <Clock className="w-6 h-6" />
+          <div>
+            <p className="text-xs font-medium text-slate-500">Avg. Progress</p>
+            <h3 className="text-2xl font-extrabold text-slate-900">{avgProgress}%</h3>
           </div>
         </div>
       </div>
 
-      {/* Main Grid: Enrolled Courses & Upcoming Deadlines */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Course Progress Cards */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">Enrolled Courses</h2>
-              <p className="text-xs text-slate-500">Track your progress and access lecture resources</p>
-            </div>
-            <span className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer flex items-center">
-              View All <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
-            </span>
-          </div>
+      {/* My Courses Section */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-extrabold text-slate-900">My Courses</h2>
+          <Link to="/student/courses" className="text-xs font-bold text-blue-600 hover:underline flex items-center">
+            View All <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {data.enrolledCourses.map((course) => (
-              <div
-                key={course.courseId}
-                className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="h-32 w-full relative overflow-hidden bg-slate-100">
-                    <img
-                      src={course.coverImageUrl}
-                      alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {courses.slice(0, 3).map((course) => (
+            <Link
+              key={course.courseId}
+              to={`/student/courses/${course.courseId}`}
+              className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition group"
+            >
+              <div className="h-36 w-full relative overflow-hidden">
+                <img
+                  src={course.coverImageUrl || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600'}
+                  alt={course.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+                <span className="absolute top-3 left-3 bg-[#0F1D42]/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                  {course.code}
+                </span>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-slate-900 text-sm line-clamp-1">{course.title}</h3>
+                <p className="text-xs text-slate-500 mt-0.5">{course.departmentName}</p>
+                <div className="mt-3">
+                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-blue-600 h-full rounded-full"
+                      style={{ width: `${Math.min(100, Number(course.progressPercentage || 0))}%` }}
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-800 shadow-sm">
-                      {course.code}
-                    </div>
-                    <div className="absolute top-3 right-3 bg-indigo-600 text-white px-2 py-0.5 rounded text-[10px] font-semibold">
-                      {course.credits} Credits
-                    </div>
                   </div>
+                  <p className="text-[11px] font-semibold text-slate-500 mt-1.5">
+                    {Number(course.progressPercentage || 0).toFixed(0)}% Complete
+                  </p>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
 
-                  <div className="p-5">
-                    <p className="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-1">
-                      {course.departmentName}
-                    </p>
-                    <h3 className="font-bold text-slate-900 text-base line-clamp-1 group-hover:text-indigo-600 transition-colors">
-                      {course.title}
-                    </h3>
-
-                    {/* Progress Bar */}
-                    <div className="mt-4">
-                      <div className="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
-                        <span>Course Completion</span>
-                        <span className="font-bold text-slate-800">{course.progressPercentage}%</span>
-                      </div>
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-indigo-600 rounded-full transition-all duration-500"
-                          style={{ width: `${course.progressPercentage}%` }}
-                        ></div>
-                      </div>
-                    </div>
+      {/* Upcoming Deadlines */}
+      {data.upcomingDeadlines && data.upcomingDeadlines.length > 0 && (
+        <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-base font-extrabold text-slate-900">Upcoming Deadlines</h2>
+            <Link to="/student/assignments" className="text-xs font-bold text-blue-600 hover:underline">
+              Open Assignments →
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {data.upcomingDeadlines.slice(0, 4).map((item) => (
+              <div key={item.assignmentId} className="py-3 flex items-center justify-between gap-4">
+                <div className="flex items-center space-x-3">
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{item.assignmentTitle}</p>
+                    <p className="text-xs text-slate-500">{item.courseCode} • Max {item.maxScore} pts</p>
                   </div>
                 </div>
-
-                <div className="px-5 pb-5 pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-500">
-                  <span>Current: <strong className="text-slate-800">{course.currentGradeLetter}</strong></span>
-                  <button className="inline-flex items-center space-x-1 text-indigo-600 hover:text-indigo-700 font-semibold group-hover:translate-x-0.5 transition-transform">
-                    <span>Classroom</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-full shrink-0">
+                  Due {new Date(item.dueDate).toLocaleDateString()}
+                </span>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Right 1 Col: Upcoming Deadlines & AI Tutor Widget */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm">
-            <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center justify-between">
-              <span>Upcoming Deadlines</span>
-              <span className="text-xs font-normal text-slate-500">{data.upcomingDeadlines.length} items</span>
-            </h2>
-
-            {data.upcomingDeadlines.length === 0 ? (
-              <div className="text-center py-8 text-slate-400 text-sm">
-                <Clock className="w-8 h-8 mx-auto mb-2 text-slate-300" />
-                <p>No immediate assignment deadlines.</p>
-              </div>
-            ) : (
-              <div className="space-y-3.5">
-                {data.upcomingDeadlines.map((task) => (
-                  <div
-                    key={task.assignmentId}
-                    className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors"
-                  >
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-semibold text-indigo-600">{task.courseCode}</span>
-                      <span className="text-amber-600 font-semibold">Max: {task.maxScore} pts</span>
-                    </div>
-                    <h4 className="text-sm font-semibold text-slate-800 line-clamp-1">{task.assignmentTitle}</h4>
-                    <p className="text-xs text-slate-400 mt-1 flex items-center">
-                      <Clock className="w-3 h-3 mr-1" />
-                      Due {new Date(task.dueDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* AI Learning Assistant Quick Teaser Card */}
-          <div className="bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl p-6">
-            <div className="flex items-center space-x-2 text-indigo-700 font-bold text-sm mb-2">
-              <Sparkles className="w-4 h-4 text-indigo-600" />
-              <span>AI Learning Companion</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Have questions about your lecture slides or assignments? Ask Gemini to synthesize core concepts.
-            </p>
-            <button className="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center justify-center space-x-1.5">
-              <span>Open Study Assistant</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 };
