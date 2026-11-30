@@ -60,21 +60,21 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#F8B195]/25 via-[#FDF8F6] to-[#355C7D]/15 flex items-center justify-center p-4 sm:p-6">
-      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-[#F8B195]/40">
-        {/* Left Warm Peach-Blush Hero Panel */}
-        <div className="md:col-span-5 bg-gradient-to-br from-[#F8B195]/45 via-[#F67280]/20 to-[#FFF6F3] text-[#355C7D] p-8 flex flex-col justify-between relative overflow-hidden border-r border-[#F8B195]/40">
+    <div className="min-h-screen bg-gradient-to-br from-[#F8B195] via-[#C06C84] to-[#355C7D] flex items-center justify-center p-4 sm:p-6">
+      <div className="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-white/30">
+        {/* Left 5-Stop Sunset Hero Panel */}
+        <div className="md:col-span-5 bg-gradient-to-b from-[#F8B195] via-[#C06C84] via-55% to-[#355C7D] text-white p-8 flex flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
             <div className="flex flex-col items-center text-center mt-2">
-              <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2" />
-              <span className="text-[11px] font-bold text-[#C06C84] tracking-wide mt-1">Learn • Practice • Grow</span>
+              <img src="/logo.png" alt="Opt-Out LMS" className="h-16 w-auto object-contain mb-2 drop-shadow-sm" />
+              <span className="text-[11px] font-bold text-[#355C7D] tracking-wide mt-1">Learn • Practice • Grow</span>
             </div>
 
             <div className="mt-10">
-              <h1 className="text-2xl font-extrabold leading-snug text-[#355C7D]">
+              <h1 className="text-2xl font-extrabold leading-snug text-white drop-shadow-sm">
                 Build Your Future with LMS
               </h1>
-              <p className="text-xs text-[#6C5B7B] mt-3 leading-relaxed">
+              <p className="text-xs text-white/90 mt-3 leading-relaxed">
                 Verify your real email address with a 6-digit OTP to join our university learning platform.
               </p>
             </div>
