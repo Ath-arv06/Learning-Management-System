@@ -5,7 +5,7 @@ A professional, secure, scalable, and modular **University Learning Management S
 Designed with clean architecture, strict role separation, enterprise-grade security, Jakarta Servlet + Spring Boot 3.4 backend, MySQL 8.4 relational database with Flyway migrations, and server-orchestrated **Google Gemini AI** learning assistance.
 
 🌐 **Live Cloud Deployment**: [https://learning-management-system-production-7f26ad00.up.railway.app](https://learning-management-system-production-7f26ad00.up.railway.app)  
-📊 **Review 2 Presentation**: [docs/Review_2_Presentation.pdf](docs/Review_2_Presentation.pdf) (Interactive deck: [docs/Review_2_Presentation.html](docs/Review_2_Presentation.html))
+
 
 ---
 
