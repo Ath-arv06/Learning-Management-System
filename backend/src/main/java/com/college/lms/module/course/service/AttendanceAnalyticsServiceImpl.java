@@ -198,10 +198,10 @@ public class AttendanceAnalyticsServiceImpl implements AttendanceAnalyticsServic
                 }
 
                 Double avgQuiz = jdbcTemplate.queryForObject("""
-                        SELECT AVG((qa.score * 100.0) / NULLIF(q.max_score, 0))
+                        SELECT AVG(qa.score_percentage)
                         FROM student_quiz_attempts qa
                         JOIN quizzes q ON qa.quiz_id = q.id
-                        WHERE q.course_id = ? AND qa.student_id = ? AND qa.score IS NOT NULL
+                        WHERE q.course_id = ? AND qa.student_id = ? AND qa.score_percentage IS NOT NULL
                         """, Double.class, courseId, studentId);
                 if (avgQuiz != null) {
                     componentScores.add(avgQuiz);
