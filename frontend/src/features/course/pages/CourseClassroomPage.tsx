@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '../../../lib/api-client';
 import { CourseClassroomData, LessonDetail } from '../types';
+import { InClassAiAssistant } from '../components/InClassAiAssistant';
 import {
   PlayCircle,
   FileText,
@@ -11,7 +12,6 @@ import {
   ChevronDown,
   ChevronRight,
   BookOpen,
-  Sparkles,
   AlertCircle
 } from 'lucide-react';
 
@@ -153,8 +153,15 @@ export const CourseClassroomPage: React.FC = () => {
               <div className="p-6">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h2 className="text-xl font-bold text-slate-900">{activeLesson.title}</h2>
-                    <p className="text-xs text-slate-500 mt-1">Lecture Duration: {activeLesson.durationMinutes} minutes</p>
+                    <div className="flex items-center space-x-2">
+                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold uppercase tracking-wide">
+                        {activeLesson.contentType}
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        Duration: {activeLesson.durationMinutes} min
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-bold text-slate-900 mt-1.5">{activeLesson.title}</h2>
                   </div>
 
                   <button
@@ -168,6 +175,18 @@ export const CourseClassroomPage: React.FC = () => {
                     <CheckCircle className="w-4 h-4" />
                     <span>{activeLesson.isCompleted ? 'Completed' : 'Mark as Complete'}</span>
                   </button>
+                </div>
+
+                {/* Lecture Video Description & Overview */}
+                <div className="mt-5 pt-5 border-t border-slate-100">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    About This Lecture
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                    {activeLesson.contentBody?.trim() ||
+                      data.description ||
+                      'Watch the lecture video above and use the In-Class AI Assistant to summarize concepts or ask doubts.'}
+                  </p>
                 </div>
 
                 {/* Lesson Materials / Slide PDF downloads */}
@@ -227,7 +246,9 @@ export const CourseClassroomPage: React.FC = () => {
                   >
                     <div>
                       <h3 className="font-bold text-sm text-slate-900">{mod.title}</h3>
-                      <p className="text-[11px] text-slate-500 line-clamp-1">{mod.description}</p>
+                      {mod.description && (
+                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">{mod.description}</p>
+                      )}
                     </div>
                     {collapsedModules[mod.id] ? (
                       <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -267,18 +288,15 @@ export const CourseClassroomPage: React.FC = () => {
           </div>
 
           {/* AI Classroom Companion */}
-          <div className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-3xl p-6">
-            <div className="flex items-center space-x-2 text-indigo-800 font-bold text-sm mb-2">
-              <Sparkles className="w-4 h-4 text-indigo-600" />
-              <span>In-Class AI Assistant</span>
-            </div>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
-              Need a concept summarized or lecture notes explained? Tap to generate flashcard summaries and study guides.
-            </p>
-            <button className="w-full py-2 px-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors">
-              Ask AI about this Lecture
-            </button>
-          </div>
+          {activeLesson && (
+            <InClassAiAssistant
+              courseId={data.courseId}
+              courseTitle={data.title}
+              lessonId={activeLesson.id}
+              lessonTitle={activeLesson.title}
+              lessonDescription={activeLesson.contentBody}
+            />
+          )}
         </div>
       </div>
     </div>
