@@ -24,7 +24,7 @@ import { CertificateViewerPage } from './features/certificate/pages/CertificateV
 import { StudentAssignmentsPage } from './features/student/pages/StudentAssignmentsPage';
 import { StudentSchedulePage } from './features/student/pages/StudentSchedulePage';
 import { StudentGradesPage } from './features/student/pages/StudentGradesPage';
-import { StudentProfilePage } from './features/student/pages/StudentProfilePage';
+import { ProfilePage } from './features/profile/ProfilePage';
 import { InstructorSubmissionsPage } from './features/instructor/pages/InstructorSubmissionsPage';
 import { InstructorCurriculumPage } from './features/instructor/pages/InstructorCurriculumPage';
 import { AdminGovernancePage } from './features/admin/pages/AdminGovernancePage';
@@ -93,7 +93,7 @@ export const App: React.FC = () => {
             <Route path="certificates" element={<CertificateViewerPage />} />
             <Route path="discussions" element={<DiscussionsPage />} />
             <Route path="ai-assistant" element={<StudentAiTutorPage />} />
-            <Route path="profile" element={<StudentProfilePage />} />
+            <Route path="profile" element={<ProfilePage />} />
           </Route>
           <Route
             path="/instructor"
@@ -110,6 +110,7 @@ export const App: React.FC = () => {
             <Route path="students" element={<FacultyAttendancePage />} />
             <Route path="analytics" element={<FacultyAnalyticsPage />} />
             <Route path="ai-tools" element={<FacultyAiQuestionGeneratorPage />} />
+            <Route path="profile" element={<ProfilePage />} />
           </Route>
           <Route
             path="/admin"

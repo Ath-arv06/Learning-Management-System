@@ -121,10 +121,14 @@ export const StudentLayout: React.FC = () => {
 
             <button
               onClick={() => navigate('/student/profile')}
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#355C7D] to-[#C06C84] text-white flex items-center justify-center font-bold text-xs shadow-sm hover:opacity-90 transition"
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#355C7D] to-[#C06C84] text-white flex items-center justify-center font-bold text-xs shadow-sm hover:opacity-90 transition overflow-hidden"
               title={user?.fullName || 'Profile'}
             >
-              {initials}
+              {user?.avatarUrl ? (
+                <img src={user.avatarUrl} alt={user.fullName} className="w-full h-full object-cover" />
+              ) : (
+                initials
+              )}
             </button>
           </div>
         </header>

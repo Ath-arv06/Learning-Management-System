@@ -12,7 +12,8 @@ import {
   LogOut,
   Bell,
   Search,
-  PlusCircle
+  PlusCircle,
+  User as UserIcon
 } from 'lucide-react';
 
 export const InstructorLayout: React.FC = () => {
@@ -32,6 +33,7 @@ export const InstructorLayout: React.FC = () => {
     { name: 'Student Roster & Attendance', path: '/instructor/students', icon: Users },
     { name: 'Class Analytics', path: '/instructor/analytics', icon: BarChart2 },
     { name: 'AI Question Generator', path: '/instructor/ai-tools', icon: Sparkles, badge: 'Gemini Pro' },
+    { name: 'My Profile & Photo', path: '/instructor/profile', icon: UserIcon },
   ];
 
   return (
