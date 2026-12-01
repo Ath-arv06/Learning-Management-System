@@ -10,6 +10,8 @@ import com.college.lms.module.course.entity.*;
 import com.college.lms.module.course.repository.AssignmentRepository;
 import com.college.lms.module.course.repository.CourseEnrollmentRepository;
 import com.college.lms.module.course.repository.CourseRepository;
+import com.college.lms.module.course.repository.LessonRepository;
+import com.college.lms.module.course.repository.StudentLessonProgressRepository;
 import com.college.lms.module.student.dto.EnrolledCourseSummaryDto;
 import com.college.lms.module.student.dto.StudentDashboardResponse;
 import com.college.lms.module.student.dto.UpcomingAssignmentDto;
@@ -19,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
@@ -35,17 +38,23 @@ public class StudentServiceImpl implements StudentService {
     private final CourseRepository courseRepository;
     private final CourseEnrollmentRepository enrollmentRepository;
     private final AssignmentRepository assignmentRepository;
+    private final LessonRepository lessonRepository;
+    private final StudentLessonProgressRepository progressRepository;
 
     public StudentServiceImpl(UserRepository userRepository,
                               StudentProfileRepository studentProfileRepository,
                               CourseRepository courseRepository,
                               CourseEnrollmentRepository enrollmentRepository,
-                              AssignmentRepository assignmentRepository) {
+                              AssignmentRepository assignmentRepository,
+                              LessonRepository lessonRepository,
+                              StudentLessonProgressRepository progressRepository) {
         this.userRepository = userRepository;
         this.studentProfileRepository = studentProfileRepository;
         this.courseRepository = courseRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.assignmentRepository = assignmentRepository;
+        this.lessonRepository = lessonRepository;
+        this.progressRepository = progressRepository;
     }
 
     @Override
@@ -82,7 +91,7 @@ public class StudentServiceImpl implements StudentService {
             List<Course> seedCourses = courseRepository.findByStatusAndIsDeletedFalse(CourseStatus.PUBLISHED);
             for (Course c : seedCourses.stream().limit(4).collect(Collectors.toList())) {
                 CourseEnrollment autoEnroll = new CourseEnrollment(c, user);
-                autoEnroll.setProgressPercentage(new BigDecimal("45.00"));
+                autoEnroll.setProgressPercentage(BigDecimal.ZERO);
                 enrollmentRepository.save(autoEnroll);
             }
             enrollments = enrollmentRepository.findByStudentIdWithCourse(userId);
@@ -91,6 +100,7 @@ public class StudentServiceImpl implements StudentService {
         List<EnrolledCourseSummaryDto> courseDtos = enrollments.stream().map(e -> {
             Course c = e.getCourse();
             String deptName = (c.getDepartment() != null) ? c.getDepartment().getName() : "General";
+            BigDecimal actualProgress = calculateAndSyncProgress(e, userId);
             return new EnrolledCourseSummaryDto(
                     c.getId(),
                     c.getCode(),
@@ -98,7 +108,7 @@ public class StudentServiceImpl implements StudentService {
                     deptName,
                     c.getCredits(),
                     c.getCoverImageUrl(),
-                    e.getProgressPercentage(),
+                    actualProgress,
                     e.getStatus().name(),
                     e.getFinalGradeLetter() != null ? e.getFinalGradeLetter() : "In Progress"
             );
@@ -157,6 +167,7 @@ public class StudentServiceImpl implements StudentService {
                     return enrollmentRepository.save(newEnroll);
                 });
 
+        BigDecimal actualProgress = calculateAndSyncProgress(enrollment, userId);
         String deptName = (course.getDepartment() != null) ? course.getDepartment().getName() : "General";
         return new EnrolledCourseSummaryDto(
                 course.getId(),
@@ -165,9 +176,25 @@ public class StudentServiceImpl implements StudentService {
                 deptName,
                 course.getCredits(),
                 course.getCoverImageUrl(),
-                enrollment.getProgressPercentage(),
+                actualProgress,
                 enrollment.getStatus().name(),
                 enrollment.getFinalGradeLetter() != null ? enrollment.getFinalGradeLetter() : "In Progress"
         );
+    }
+
+    private BigDecimal calculateAndSyncProgress(CourseEnrollment enrollment, Long studentId) {
+        Long courseId = enrollment.getCourse().getId();
+        long totalLessons = lessonRepository.countPublishedLessonsByCourseId(courseId);
+        long completedLessons = progressRepository.countCompletedLessonsByStudentAndCourse(studentId, courseId);
+        BigDecimal actual = totalLessons > 0
+                ? BigDecimal.valueOf(completedLessons * 100.0 / totalLessons).setScale(2, RoundingMode.HALF_UP)
+                : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+
+        if (enrollment.getProgressPercentage() == null
+                || enrollment.getProgressPercentage().compareTo(actual) != 0) {
+            enrollment.setProgressPercentage(actual);
+            enrollmentRepository.save(enrollment);
+        }
+        return actual;
     }
 }

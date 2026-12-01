@@ -191,7 +191,19 @@ public class PortalDataController {
     public ResponseEntity<List<Map<String, Object>>> getStudentGrades(@AuthenticationPrincipal UserPrincipal principal) {
         String sql = """
                 SELECT c.id AS courseId, c.code AS courseCode, c.title AS courseTitle, c.credits,
-                       ce.progress_percentage AS progressPercentage,
+                       COALESCE(
+                           ROUND(
+                               (SELECT COUNT(*) FROM student_lesson_progress slp
+                                JOIN lessons l ON slp.lesson_id = l.id
+                                JOIN course_modules cm ON l.module_id = cm.id
+                                WHERE cm.course_id = c.id AND slp.student_id = ? AND l.is_published = TRUE AND slp.is_completed = TRUE) * 100.0
+                               / NULLIF((SELECT COUNT(*) FROM lessons l2
+                                         JOIN course_modules cm2 ON l2.module_id = cm2.id
+                                         WHERE cm2.course_id = c.id AND l2.is_published = TRUE), 0),
+                               2
+                           ),
+                           0
+                       ) AS progressPercentage,
                        ce.final_grade_letter AS finalGradeLetter,
                        ce.final_grade_percentage AS finalGradePercentage,
                        (SELECT COALESCE(AVG(s.score), 0) FROM assignment_submissions s
@@ -205,7 +217,7 @@ public class PortalDataController {
                 WHERE ce.student_id = ?
                 ORDER BY c.code
                 """;
-        return ResponseEntity.ok(jdbcTemplate.queryForList(sql, principal.getId(), principal.getId(), principal.getId()));
+        return ResponseEntity.ok(jdbcTemplate.queryForList(sql, principal.getId(), principal.getId(), principal.getId(), principal.getId()));
     }
 
     @GetMapping("/instructor/submissions")
