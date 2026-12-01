@@ -124,12 +124,23 @@ export const CourseClassroomPage: React.FC = () => {
               {/* Media Player */}
               <div className="aspect-video w-full bg-slate-950 relative flex items-center justify-center">
                 {activeLesson.videoUrl ? (
-                  <video
-                    key={activeLesson.id}
-                    controls
-                    className="w-full h-full object-contain"
-                    src={activeLesson.videoUrl}
-                  />
+                  activeLesson.videoUrl.includes('youtube.com') || activeLesson.videoUrl.includes('youtu.be') ? (
+                    <iframe
+                      key={activeLesson.id}
+                      src={activeLesson.videoUrl}
+                      title={activeLesson.title}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      key={activeLesson.id}
+                      controls
+                      className="w-full h-full object-contain"
+                      src={activeLesson.videoUrl}
+                    />
+                  )
                 ) : (
                   <div className="text-center p-8 text-slate-400">
                     <BookOpen className="w-12 h-12 mx-auto mb-2 text-slate-600" />
