@@ -43,7 +43,7 @@ public class CourseCurriculumServiceImpl implements CourseCurriculumService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public CourseClassroomResponse getCourseClassroom(Long courseId, UserPrincipal principal) {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + courseId));
@@ -56,8 +56,8 @@ public class CourseCurriculumServiceImpl implements CourseCurriculumService {
                     "Overview of course syllabus, learning outcomes, and setup.", 1);
             defaultModule = moduleRepository.save(defaultModule);
 
-            Lesson defaultLesson = new Lesson(defaultModule, "1.1 Welcome to the Course",
-                    LessonContentType.VIDEO, "https://www.w3schools.com/html/mov_bbb.mp4", 18, 1);
+            Lesson defaultLesson = new Lesson(defaultModule, "1.1 Welcome & Course Overview",
+                    LessonContentType.VIDEO, "https://www.youtube.com/embed/yRpLlJmRo2w", 22, 1);
             lessonRepository.save(defaultLesson);
 
             modules = moduleRepository.findByCourseIdAndIsPublishedTrueOrderBySortOrderAsc(courseId);
