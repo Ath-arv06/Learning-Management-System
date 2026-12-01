@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { apiClient } from '../../../lib/api-client';
 import { CourseClassroomData, LessonDetail } from '../types';
 import { InClassAiAssistant } from '../components/InClassAiAssistant';
+import { LectureQuizSection } from '../components/LectureQuizSection';
 import {
   PlayCircle,
   FileText,
@@ -120,6 +121,7 @@ export const CourseClassroomPage: React.FC = () => {
         {/* Left 2 Cols: Active Lesson Stage & Material Downloads */}
         <div className="lg:col-span-2 space-y-6">
           {activeLesson ? (
+            <>
             <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
               {/* Media Player */}
               <div className="aspect-video w-full bg-slate-950 relative flex items-center justify-center">
@@ -222,6 +224,14 @@ export const CourseClassroomPage: React.FC = () => {
                 )}
               </div>
             </div>
+
+            <LectureQuizSection
+              courseId={data.courseId}
+              lessonId={activeLesson.id}
+              lessonTitle={activeLesson.title}
+              lessonDescription={activeLesson.contentBody}
+            />
+            </>
           ) : (
             <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center text-slate-400">
               Select a lesson from the curriculum outline on the right to start studying.

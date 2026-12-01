@@ -31,6 +31,17 @@ public class AiController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/lecture-quiz")
+    public ResponseEntity<List<GeneratedQuestionDto>> generateLectureQuiz(
+            @RequestBody AiQuestionGenerationRequest request,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        if (request.getNumberOfQuestions() == null) {
+            request.setNumberOfQuestions(5);
+        }
+        List<GeneratedQuestionDto> questions = aiService.generateQuizQuestions(request, principal);
+        return ResponseEntity.ok(questions);
+    }
+
     @PostMapping("/instructor/generate-questions")
     @PreAuthorize("hasRole('INSTRUCTOR') or hasRole('ADMIN')")
     public ResponseEntity<List<GeneratedQuestionDto>> generateQuestions(
