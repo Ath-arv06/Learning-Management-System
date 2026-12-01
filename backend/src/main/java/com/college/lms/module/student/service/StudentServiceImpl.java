@@ -17,6 +17,7 @@ import com.college.lms.module.student.dto.StudentDashboardResponse;
 import com.college.lms.module.student.dto.UpcomingAssignmentDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +26,7 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -40,6 +42,7 @@ public class StudentServiceImpl implements StudentService {
     private final AssignmentRepository assignmentRepository;
     private final LessonRepository lessonRepository;
     private final StudentLessonProgressRepository progressRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     public StudentServiceImpl(UserRepository userRepository,
                               StudentProfileRepository studentProfileRepository,
@@ -47,7 +50,8 @@ public class StudentServiceImpl implements StudentService {
                               CourseEnrollmentRepository enrollmentRepository,
                               AssignmentRepository assignmentRepository,
                               LessonRepository lessonRepository,
-                              StudentLessonProgressRepository progressRepository) {
+                              StudentLessonProgressRepository progressRepository,
+                              JdbcTemplate jdbcTemplate) {
         this.userRepository = userRepository;
         this.studentProfileRepository = studentProfileRepository;
         this.courseRepository = courseRepository;
@@ -55,6 +59,7 @@ public class StudentServiceImpl implements StudentService {
         this.assignmentRepository = assignmentRepository;
         this.lessonRepository = lessonRepository;
         this.progressRepository = progressRepository;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
@@ -82,7 +87,18 @@ public class StudentServiceImpl implements StudentService {
             resp.setCumulativeGpa(new BigDecimal("3.80"));
         }
 
-        resp.setOverallAttendanceRate(new BigDecimal("94.50"));
+        Map<String, Object> attSummary = jdbcTemplate.queryForMap("""
+                SELECT COUNT(*) AS totalRecords,
+                       COALESCE(SUM(CASE WHEN status IN ('PRESENT', 'LATE') THEN 1 ELSE 0 END), 0) AS presentRecords
+                FROM attendance_records
+                WHERE student_id = ?
+                """, userId);
+        long totalAtt = ((Number) attSummary.get("totalRecords")).longValue();
+        long presentAtt = ((Number) attSummary.get("presentRecords")).longValue();
+        BigDecimal attRate = totalAtt > 0
+                ? BigDecimal.valueOf((presentAtt * 100.0) / totalAtt).setScale(2, RoundingMode.HALF_UP)
+                : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        resp.setOverallAttendanceRate(attRate);
 
         List<CourseEnrollment> enrollments = enrollmentRepository.findByStudentIdWithCourse(userId);
         

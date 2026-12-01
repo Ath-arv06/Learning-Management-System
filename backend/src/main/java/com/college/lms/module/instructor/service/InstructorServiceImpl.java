@@ -15,11 +15,13 @@ import com.college.lms.module.user.repository.InstructorProfileRepository;
 import com.college.lms.module.user.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -33,17 +35,20 @@ public class InstructorServiceImpl implements InstructorService {
     private final CourseRepository courseRepository;
     private final CourseInstructorRepository courseInstructorRepository;
     private final AssignmentSubmissionRepository submissionRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     public InstructorServiceImpl(UserRepository userRepository,
                                  InstructorProfileRepository instructorProfileRepository,
                                  CourseRepository courseRepository,
                                  CourseInstructorRepository courseInstructorRepository,
-                                 AssignmentSubmissionRepository submissionRepository) {
+                                 AssignmentSubmissionRepository submissionRepository,
+                                 JdbcTemplate jdbcTemplate) {
         this.userRepository = userRepository;
         this.instructorProfileRepository = instructorProfileRepository;
         this.courseRepository = courseRepository;
         this.courseInstructorRepository = courseInstructorRepository;
         this.submissionRepository = submissionRepository;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
@@ -69,8 +74,6 @@ public class InstructorServiceImpl implements InstructorService {
             resp.setDesignation("Associate Professor");
         }
 
-        resp.setAverageClassAttendance(92.4);
-
         List<CourseInstructor> assignments = courseInstructorRepository.findByInstructorIdWithCourse(userId);
 
         // If newly registered faculty has no courses assigned yet, auto-assign first 2 catalog courses
@@ -82,6 +85,19 @@ public class InstructorServiceImpl implements InstructorService {
             }
             assignments = courseInstructorRepository.findByInstructorIdWithCourse(userId);
         }
+
+        Map<String, Object> attSummary = jdbcTemplate.queryForMap("""
+                SELECT COUNT(*) AS totalRecords,
+                       COALESCE(SUM(CASE WHEN ar.status IN ('PRESENT', 'LATE') THEN 1 ELSE 0 END), 0) AS presentRecords
+                FROM attendance_records ar
+                JOIN attendance_sessions s ON ar.session_id = s.id
+                JOIN course_instructors ci ON ci.course_id = s.course_id
+                WHERE ci.instructor_id = ?
+                """, userId);
+        long totalAtt = ((Number) attSummary.get("totalRecords")).longValue();
+        long presentAtt = ((Number) attSummary.get("presentRecords")).longValue();
+        double avgClassAtt = totalAtt > 0 ? Math.round((presentAtt * 1000.0) / totalAtt) / 10.0 : 0.0;
+        resp.setAverageClassAttendance(avgClassAtt);
 
         List<InstructorCourseSummaryDto> courseDtos = assignments.stream().map(ci -> {
             Course c = ci.getCourse();
