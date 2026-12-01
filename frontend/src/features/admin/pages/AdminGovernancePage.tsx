@@ -25,9 +25,11 @@ interface CourseRow {
   code: string;
   title: string;
   departmentName: string;
+  departmentCode?: string;
   credits: number;
   capacity: number;
   enrolledCount: number;
+  moduleCount?: number;
   status: string;
 }
 
@@ -57,6 +59,7 @@ export const AdminGovernancePage: React.FC<{ initialTab?: 'departments' | 'cours
   initialTab = 'departments'
 }) => {
   const [tab, setTab] = useState<'departments' | 'courses' | 'terms' | 'audit'>(initialTab);
+  const [selectedDeptCode, setSelectedDeptCode] = useState<string>('ALL');
   const [departments, setDepartments] = useState<DepartmentRow[]>([]);
   const [courses, setCourses] = useState<CourseRow[]>([]);
   const [terms, setTerms] = useState<TermRow[]>([]);
@@ -139,64 +142,137 @@ export const AdminGovernancePage: React.FC<{ initialTab?: 'departments' | 'cours
 
       {tab === 'departments' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {departments.map((d) => (
-            <div key={d.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-purple-50 text-purple-700">
-                {d.code}
-              </span>
-              <h3 className="text-base font-bold text-slate-900 mt-2">{d.name}</h3>
-              <p className="text-xs text-slate-500 mt-1">{d.description}</p>
-              <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+          {departments.map((d) => {
+            const deptCourses = courses.filter(
+              (c) => c.departmentCode === d.code || c.departmentName === d.name
+            );
+            return (
+              <div key={d.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
                 <div>
-                  <p className="text-sm font-bold text-slate-900">{d.courseCount}</p>
-                  <p className="text-[10px] text-slate-400 uppercase">Courses</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-purple-50 text-purple-700">
+                      {d.code}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedDeptCode(d.code);
+                        setTab('courses');
+                      }}
+                      className="text-[11px] font-semibold text-purple-600 hover:text-purple-800"
+                    >
+                      View in Directory →
+                    </button>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 mt-2">{d.name}</h3>
+                  <p className="text-xs text-slate-500 mt-1">{d.description}</p>
+
+                  {deptCourses.length > 0 && (
+                    <div className="mt-3 space-y-1.5">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        Courses ({deptCourses.length})
+                      </p>
+                      <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
+                        {deptCourses.map((c) => (
+                          <div
+                            key={c.id}
+                            className="flex items-center justify-between text-xs bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5"
+                          >
+                            <span className="font-semibold text-slate-800 truncate">
+                              <span className="text-purple-700 mr-1.5">{c.code}</span>
+                              {c.title}
+                            </span>
+                            <span className="text-[10px] text-slate-400 shrink-0 ml-2">
+                              {c.credits} cr
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-slate-900">{d.studentCount}</p>
-                  <p className="text-[10px] text-slate-400 uppercase">Students</p>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-slate-900">{d.facultyCount}</p>
-                  <p className="text-[10px] text-slate-400 uppercase">Faculty</p>
+
+                <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{d.courseCount}</p>
+                    <p className="text-[10px] text-slate-400 uppercase">Courses</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{d.studentCount}</p>
+                    <p className="text-[10px] text-slate-400 uppercase">Students</p>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900">{d.facultyCount}</p>
+                    <p className="text-[10px] text-slate-400 uppercase">Faculty</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
       {tab === 'courses' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
-              <tr>
-                <th className="px-6 py-3">Code</th>
-                <th className="px-6 py-3">Course Title</th>
-                <th className="px-6 py-3">Department</th>
-                <th className="px-6 py-3">Credits</th>
-                <th className="px-6 py-3">Enrolled</th>
-                <th className="px-6 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {courses.map((c) => (
-                <tr key={c.id} className="hover:bg-slate-50">
-                  <td className="px-6 py-3 font-bold text-purple-700">{c.code}</td>
-                  <td className="px-6 py-3 font-semibold text-slate-900">{c.title}</td>
-                  <td className="px-6 py-3 text-slate-600">{c.departmentName}</td>
-                  <td className="px-6 py-3 text-slate-600">{c.credits}</td>
-                  <td className="px-6 py-3 text-slate-600">
-                    {c.enrolledCount} / {c.capacity}
-                  </td>
-                  <td className="px-6 py-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
-                      {c.status}
-                    </span>
-                  </td>
-                </tr>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-500">
+              Showing{' '}
+              <span className="font-semibold text-slate-800">
+                {selectedDeptCode === 'ALL'
+                  ? courses.length
+                  : courses.filter((c) => c.departmentCode === selectedDeptCode).length}
+              </span>{' '}
+              course(s)
+            </p>
+            <select
+              value={selectedDeptCode}
+              onChange={(e) => setSelectedDeptCode(e.target.value)}
+              className="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="ALL">All Academic Departments</option>
+              {departments.map((d) => (
+                <option key={d.id} value={d.code}>
+                  {d.code} — {d.name}
+                </option>
               ))}
-            </tbody>
-          </table>
+            </select>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                <tr>
+                  <th className="px-6 py-3">Code</th>
+                  <th className="px-6 py-3">Course Title</th>
+                  <th className="px-6 py-3">Department</th>
+                  <th className="px-6 py-3">Credits</th>
+                  <th className="px-6 py-3">Enrolled</th>
+                  <th className="px-6 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {(selectedDeptCode === 'ALL'
+                  ? courses
+                  : courses.filter((c) => c.departmentCode === selectedDeptCode)
+                ).map((c) => (
+                  <tr key={c.id} className="hover:bg-slate-50">
+                    <td className="px-6 py-3 font-bold text-purple-700">{c.code}</td>
+                    <td className="px-6 py-3 font-semibold text-slate-900">{c.title}</td>
+                    <td className="px-6 py-3 text-slate-600">{c.departmentName}</td>
+                    <td className="px-6 py-3 text-slate-600">{c.credits}</td>
+                    <td className="px-6 py-3 text-slate-600">
+                      {c.enrolledCount} / {c.capacity}
+                    </td>
+                    <td className="px-6 py-3">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                        {c.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
