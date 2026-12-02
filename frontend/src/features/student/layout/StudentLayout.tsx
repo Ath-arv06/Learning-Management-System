@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
+import { apiClient } from '../../../lib/api-client';
 import {
   LayoutDashboard,
   BookOpen,
@@ -23,10 +24,40 @@ export const StudentLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<
+    Array<{
+      id: string;
+      type: 'ASSIGNMENT' | 'ANNOUNCEMENT';
+      courseCode: string | null;
+      title: string;
+      message: string;
+      createdAt: string;
+      unread: boolean;
+    }>
+  >([]);
 
   useEffect(() => {
     setMobileNavOpen(false);
+    setNotifOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const fetchNotifications = () => {
+      apiClient
+        .get('/portal/student/notifications')
+        .then((res) => {
+          if (Array.isArray(res.data)) {
+            setNotifications(res.data);
+          }
+        })
+        .catch(() => {});
+    };
+
+    fetchNotifications();
+    const timer = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -148,14 +179,81 @@ export const StudentLayout: React.FC = () => {
               <span>Spring 2026 Term</span>
             </div>
 
-            <button
-              onClick={() => navigate('/student/schedule')}
-              title="Notifications & Notices"
-              className="relative p-2 text-[#6C5B7B] hover:text-[#355C7D] hover:bg-[#F8B195]/20 rounded-xl transition-colors"
-            >
-              <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F67280] rounded-full"></span>
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setNotifOpen((prev) => !prev)}
+                title="Notifications & Assignment Deadlines"
+                className="relative p-2 text-[#6C5B7B] hover:text-[#355C7D] hover:bg-[#F8B195]/20 rounded-xl transition-colors"
+              >
+                <Bell className="w-4 h-4" />
+                {notifications.filter((n) => n.unread).length > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-[#F67280] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                    {notifications.filter((n) => n.unread).length}
+                  </span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-xl z-50 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-900">
+                      Notifications &amp; Deadlines
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNotifOpen(false);
+                        navigate('/student/assignments');
+                      }}
+                      className="text-[11px] font-semibold text-indigo-600 hover:underline"
+                    >
+                      View Assignments
+                    </button>
+                  </div>
+                  <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                    {notifications.length === 0 ? (
+                      <div className="p-6 text-center text-xs text-slate-400">
+                        No notifications right now.
+                      </div>
+                    ) : (
+                      notifications.map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => {
+                            setNotifOpen(false);
+                            navigate(n.type === 'ASSIGNMENT' ? '/student/assignments' : '/student/schedule');
+                          }}
+                          className="w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors flex items-start space-x-3"
+                        >
+                          <span
+                            className={`mt-1 w-2 h-2 rounded-full shrink-0 ${
+                              n.type === 'ASSIGNMENT' ? 'bg-[#F67280]' : 'bg-[#355C7D]'
+                            }`}
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center space-x-1.5">
+                              {n.courseCode && (
+                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                                  {n.courseCode}
+                                </span>
+                              )}
+                              <span className="text-xs font-bold text-slate-900 truncate">
+                                {n.title}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-2">
+                              {n.message}
+                            </p>
+                          </div>
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
 
             <button
               onClick={() => navigate('/student/profile')}

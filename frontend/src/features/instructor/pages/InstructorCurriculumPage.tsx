@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { apiClient } from '../../../lib/api-client';
-import { BookOpen, Layers, Megaphone, Send, Users } from 'lucide-react';
+import { BookOpen, Layers, Megaphone, Send, Users, ClipboardPlus, Calendar } from 'lucide-react';
 
 interface CatalogCourse {
   id: number;
@@ -23,22 +23,48 @@ interface Announcement {
   priority: string;
 }
 
+interface InstructorAssignment {
+  id: number;
+  courseId: number;
+  courseCode: string;
+  courseTitle: string;
+  title: string;
+  description: string;
+  maxScore: number;
+  dueDate: string;
+}
+
 export const InstructorCurriculumPage: React.FC = () => {
   const [courses, setCourses] = useState<CatalogCourse[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [publishedAssignments, setPublishedAssignments] = useState<InstructorAssignment[]>([]);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [courseId, setCourseId] = useState('');
   const [publishing, setPublishing] = useState(false);
 
+  const [assignCourseId, setAssignCourseId] = useState('');
+  const [assignTitle, setAssignTitle] = useState('');
+  const [assignDesc, setAssignDesc] = useState('');
+  const [assignMaxScore, setAssignMaxScore] = useState('100');
+  const [assignDueDate, setAssignDueDate] = useState('');
+  const [assignSaving, setAssignSaving] = useState(false);
+  const [assignMessage, setAssignMessage] = useState<string | null>(null);
+
   const loadData = () => {
     Promise.all([
       apiClient.get<CatalogCourse[]>('/portal/courses'),
-      apiClient.get<Announcement[]>('/portal/announcements')
+      apiClient.get<Announcement[]>('/portal/announcements'),
+      apiClient.get<InstructorAssignment[]>('/portal/instructor/assignments')
     ])
-      .then(([cRes, aRes]) => {
-        setCourses(Array.isArray(cRes.data) ? cRes.data : []);
+      .then(([cRes, aRes, asgRes]) => {
+        const courseList = Array.isArray(cRes.data) ? cRes.data : [];
+        setCourses(courseList);
+        if (courseList.length > 0 && !assignCourseId) {
+          setAssignCourseId(String(courseList[0].id));
+        }
         setAnnouncements(Array.isArray(aRes.data) ? aRes.data : []);
+        setPublishedAssignments(Array.isArray(asgRes.data) ? asgRes.data : []);
       })
       .catch((err) => console.error('Failed to load curriculum data:', err));
   };
@@ -46,6 +72,32 @@ export const InstructorCurriculumPage: React.FC = () => {
   useEffect(() => {
     loadData();
   }, []);
+
+  const handleCreateAssignment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!assignCourseId || !assignTitle.trim() || !assignDesc.trim() || !assignDueDate) return;
+    setAssignSaving(true);
+    setAssignMessage(null);
+    try {
+      await apiClient.post('/portal/instructor/assignments', {
+        courseId: Number(assignCourseId),
+        title: assignTitle.trim(),
+        description: assignDesc.trim(),
+        maxScore: Number(assignMaxScore) || 100,
+        dueDate: assignDueDate
+      });
+      setAssignTitle('');
+      setAssignDesc('');
+      setAssignDueDate('');
+      setAssignMessage('Assignment published! Enrolled students have been notified in real time.');
+      loadData();
+    } catch (err) {
+      console.error('Failed to publish assignment:', err);
+      setAssignMessage('Failed to publish assignment. Please check all fields.');
+    } finally {
+      setAssignSaving(false);
+    }
+  };
 
   const handlePublish = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,6 +215,103 @@ export const InstructorCurriculumPage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          {/* Upload / Publish New Assignment */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h2 className="text-base font-bold text-slate-900 flex items-center mb-4">
+              <ClipboardPlus className="w-4 h-4 mr-2 text-blue-600" />
+              Upload New Assignment
+            </h2>
+            {assignMessage && (
+              <div className="mb-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-medium">
+                {assignMessage}
+              </div>
+            )}
+            <form onSubmit={handleCreateAssignment} className="space-y-3">
+              <select
+                required
+                value={assignCourseId}
+                onChange={(e) => setAssignCourseId(e.target.value)}
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"
+              >
+                {courses.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.code} — {c.title}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="text"
+                required
+                value={assignTitle}
+                onChange={(e) => setAssignTitle(e.target.value)}
+                placeholder="Assignment title (e.g. Lab 2: Trees)..."
+                className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"
+              />
+              <textarea
+                rows={3}
+                required
+                value={assignDesc}
+                onChange={(e) => setAssignDesc(e.target.value)}
+                placeholder="Instructions & submission deliverables..."
+                className="w-full p-3 text-sm border border-slate-200 rounded-xl"
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Max Score</label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={500}
+                    required
+                    value={assignMaxScore}
+                    onChange={(e) => setAssignMaxScore(e.target.value)}
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Due Date</label>
+                  <input
+                    type="datetime-local"
+                    required
+                    value={assignDueDate}
+                    onChange={(e) => setAssignDueDate(e.target.value)}
+                    className="w-full px-2.5 py-2 text-xs border border-slate-200 rounded-xl"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={assignSaving}
+                className="w-full inline-flex items-center justify-center px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 disabled:opacity-60"
+              >
+                <ClipboardPlus className="w-4 h-4 mr-2" />
+                {assignSaving ? 'Uploading...' : 'Publish Assignment & Notify'}
+              </button>
+            </form>
+          </div>
+
+          {publishedAssignments.length > 0 && (
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Published Assignments ({publishedAssignments.length})
+              </h3>
+              <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                {publishedAssignments.slice(0, 6).map((asg) => (
+                  <div key={asg.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div className="flex items-center justify-between text-[10px] font-bold text-blue-600">
+                      <span>{asg.courseCode}</span>
+                      <span className="inline-flex items-center text-slate-500">
+                        <Calendar className="w-3 h-3 mr-1" />
+                        {new Date(asg.dueDate).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <p className="text-xs font-bold text-slate-900 mt-0.5">{asg.title}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
