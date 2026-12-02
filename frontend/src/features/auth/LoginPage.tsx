@@ -140,8 +140,8 @@ export const LoginPage: React.FC = () => {
                 />
                 <span>Remember Me</span>
               </label>
-              <Link to="/" className="text-blue-600 font-semibold hover:underline">
-                Back to Home
+              <Link to="/forgot-password" className="text-[#C06C84] font-semibold hover:underline">
+                Forgot Password?
               </Link>
             </div>
 

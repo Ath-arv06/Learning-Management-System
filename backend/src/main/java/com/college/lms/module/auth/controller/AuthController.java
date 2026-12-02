@@ -41,6 +41,22 @@ public class AuthController {
         return ResponseEntity.ok(otpService.verifyOtp(body.get("email"), body.get("otp")));
     }
 
+    @PostMapping("/forgot-password")
+    @Operation(summary = "Send password reset OTP", description = "Sends a 6-digit OTP to a student or faculty member's email")
+    public ResponseEntity<Map<String, Object>> forgotPassword(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(otpService.sendPasswordResetOtp(body.get("email")));
+    }
+
+    @PostMapping("/reset-password")
+    @Operation(summary = "Reset password with OTP", description = "Verifies OTP and updates the user's password")
+    public ResponseEntity<Map<String, Object>> resetPassword(@RequestBody Map<String, String> body) {
+        return ResponseEntity.ok(otpService.resetPasswordWithOtp(
+                body.get("email"),
+                body.get("otp"),
+                body.get("newPassword")
+        ));
+    }
+
     @PostMapping("/register")
     @Operation(summary = "Register new student or instructor", description = "Creates credentials, assigns role, and provisions profile")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
