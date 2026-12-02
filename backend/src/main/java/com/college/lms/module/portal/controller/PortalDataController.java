@@ -245,7 +245,7 @@ public class PortalDataController {
                        (SELECT COALESCE(AVG(s.score), 0) FROM assignment_submissions s
                         JOIN assignments a ON s.assignment_id = a.id
                         WHERE a.course_id = c.id AND s.student_id = ? AND s.score IS NOT NULL) AS avgAssignmentScore,
-                       (SELECT COALESCE(MAX(qa.score), 0) FROM student_quiz_attempts qa
+                       (SELECT COALESCE(MAX(qa.score_percentage), 0) FROM student_quiz_attempts qa
                         JOIN quizzes q ON qa.quiz_id = q.id
                         WHERE q.course_id = c.id AND qa.student_id = ?) AS bestQuizScore
                 FROM course_enrollments ce

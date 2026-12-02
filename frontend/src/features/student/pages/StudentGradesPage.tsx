@@ -16,12 +16,20 @@ interface GradeRow {
 
 export const StudentGradesPage: React.FC = () => {
   const [grades, setGrades] = useState<GradeRow[]>([]);
+  const [cumulativeGpa, setCumulativeGpa] = useState<number | null>(null);
+  const [attendanceRate, setAttendanceRate] = useState<number>(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    apiClient
-      .get<GradeRow[]>('/portal/student/grades')
-      .then((res) => setGrades(Array.isArray(res.data) ? res.data : []))
+    Promise.all([
+      apiClient.get<GradeRow[]>('/portal/student/grades'),
+      apiClient.get<{ cumulativeGpa?: number | null; overallAttendanceRate?: number }>('/student/dashboard')
+    ])
+      .then(([gRes, dRes]) => {
+        setGrades(Array.isArray(gRes.data) ? gRes.data : []);
+        setCumulativeGpa(dRes.data?.cumulativeGpa != null ? Number(dRes.data.cumulativeGpa) : null);
+        setAttendanceRate(Number(dRes.data?.overallAttendanceRate || 0));
+      })
       .catch((err) => console.error('Failed to load grades:', err))
       .finally(() => setLoading(false));
   }, []);
@@ -47,8 +55,16 @@ export const StudentGradesPage: React.FC = () => {
             <span>Cumulative GPA</span>
             <Award className="w-4 h-4 text-indigo-600" />
           </div>
-          <p className="text-2xl font-extrabold text-slate-900 mt-2">3.85 / 4.00</p>
-          <p className="text-xs text-emerald-600 mt-1 font-medium">Dean&apos;s List Standing</p>
+          <p className="text-2xl font-extrabold text-slate-900 mt-2">
+            {cumulativeGpa != null && cumulativeGpa > 0 ? `${cumulativeGpa.toFixed(2)} / 4.00` : '—'}
+          </p>
+          <p className="text-xs text-slate-500 mt-1 font-medium">
+            {cumulativeGpa != null && cumulativeGpa >= 3.5
+              ? "Dean's List Standing"
+              : cumulativeGpa != null && cumulativeGpa > 0
+              ? 'Based on graded assessments'
+              : 'Pending graded evaluations'}
+          </p>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase">
@@ -64,7 +80,9 @@ export const StudentGradesPage: React.FC = () => {
             <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
           <p className="text-2xl font-extrabold text-slate-900 mt-2">{avgProgress}%</p>
-          <p className="text-xs text-slate-500 mt-1">94.5% Semester Attendance</p>
+          <p className="text-xs text-slate-500 mt-1">
+            {attendanceRate > 0 ? `${attendanceRate.toFixed(1)}% Semester Attendance` : 'No attendance recorded yet'}
+          </p>
         </div>
       </div>
 

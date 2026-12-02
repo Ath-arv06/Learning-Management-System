@@ -67,9 +67,11 @@ export const StudentDashboardPage: React.FC = () => {
           <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">
             ID: {data.studentIdNumber}
           </span>
-          <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">
-            GPA: {data.cumulativeGpa?.toFixed(2) || '3.85'}
-          </span>
+          {data.cumulativeGpa != null && Number(data.cumulativeGpa) > 0 && (
+            <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700">
+              GPA: {Number(data.cumulativeGpa).toFixed(2)}
+            </span>
+          )}
         </div>
       </div>
 

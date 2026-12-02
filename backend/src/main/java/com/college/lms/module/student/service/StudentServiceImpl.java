@@ -74,17 +74,39 @@ public class StudentServiceImpl implements StudentService {
         StudentDashboardResponse resp = new StudentDashboardResponse();
         resp.setStudentName(user.getFirstName() + " " + user.getLastName());
         
+        Double computedPct = jdbcTemplate.queryForObject("""
+                SELECT AVG(scorePct) FROM (
+                    SELECT ce.final_grade_percentage AS scorePct
+                    FROM course_enrollments ce
+                    WHERE ce.student_id = ? AND ce.final_grade_percentage IS NOT NULL
+                    UNION ALL
+                    SELECT (s.score * 100.0) / NULLIF(a.max_score, 0) AS scorePct
+                    FROM assignment_submissions s
+                    JOIN assignments a ON s.assignment_id = a.id
+                    WHERE s.student_id = ? AND s.score IS NOT NULL
+                    UNION ALL
+                    SELECT qa.score_percentage AS scorePct
+                    FROM student_quiz_attempts qa
+                    WHERE qa.student_id = ? AND qa.score_percentage IS NOT NULL
+                ) scores
+                """, Double.class, userId, userId, userId);
+
+        BigDecimal genuineGpa = computedPct != null
+                ? BigDecimal.valueOf(Math.min(4.0, Math.max(0.0, (computedPct / 100.0) * 4.0)))
+                        .setScale(2, RoundingMode.HALF_UP)
+                : null;
+
         if (profileOpt.isPresent()) {
             StudentProfile profile = profileOpt.get();
             resp.setStudentIdNumber(profile.getStudentIdNumber());
             resp.setProgramName(profile.getDepartment() != null ? profile.getDepartment().getName() : "Computer Science");
             resp.setSemester(profile.getCurrentSemester());
-            resp.setCumulativeGpa(profile.getCumulativeGpa() != null ? profile.getCumulativeGpa() : new BigDecimal("3.85"));
+            resp.setCumulativeGpa(genuineGpa);
         } else {
             resp.setStudentIdNumber("STU-" + user.getId());
             resp.setProgramName("Computer Science");
-            resp.setSemester(4);
-            resp.setCumulativeGpa(new BigDecimal("3.80"));
+            resp.setSemester(1);
+            resp.setCumulativeGpa(genuineGpa);
         }
 
         Map<String, Object> attSummary = jdbcTemplate.queryForMap("""
