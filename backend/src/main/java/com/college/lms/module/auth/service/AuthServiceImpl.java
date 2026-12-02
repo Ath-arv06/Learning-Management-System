@@ -136,13 +136,13 @@ public class AuthServiceImpl implements AuthService {
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
 
-        setAuthCookies(principal, response);
+        String accessToken = setAuthCookies(principal, response);
 
         User user = userRepository.findByEmail(principal.getUsername())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         UserDto userDto = mapToUserDto(user, null);
-        return new AuthResponse("Login successful", userDto);
+        return new AuthResponse("Login successful", userDto, accessToken);
     }
 
     @Override
@@ -179,10 +179,10 @@ public class AuthServiceImpl implements AuthService {
                 });
 
         UserPrincipal principal = UserPrincipal.create(user);
-        setAuthCookies(principal, response);
+        String accessToken = setAuthCookies(principal, response);
 
         UserDto userDto = mapToUserDto(user, null);
-        return new AuthResponse("Google authentication successful", userDto);
+        return new AuthResponse("Google authentication successful", userDto, accessToken);
     }
 
     @Override
@@ -199,10 +199,10 @@ public class AuthServiceImpl implements AuthService {
                 .orElseThrow(() -> new UnauthorizedException("User not found for token"));
 
         UserPrincipal principal = UserPrincipal.create(user);
-        setAuthCookies(principal, response);
+        String accessToken = setAuthCookies(principal, response);
 
         UserDto userDto = mapToUserDto(user, null);
-        return new AuthResponse("Token refreshed successfully", userDto);
+        return new AuthResponse("Token refreshed successfully", userDto, accessToken);
     }
 
     @org.springframework.beans.factory.annotation.Value("${app.cookie.secure:false}")
@@ -227,7 +227,7 @@ public class AuthServiceImpl implements AuthService {
         return mapToUserDto(user, null);
     }
 
-    private void setAuthCookies(UserPrincipal principal, HttpServletResponse response) {
+    private String setAuthCookies(UserPrincipal principal, HttpServletResponse response) {
         String accessToken = tokenProvider.generateAccessToken(principal);
         String refreshToken = tokenProvider.generateRefreshToken(principal);
 
@@ -240,6 +240,7 @@ public class AuthServiceImpl implements AuthService {
 
         response.addHeader("Set-Cookie", accessCookie.toString());
         response.addHeader("Set-Cookie", refreshCookie.toString());
+        return accessToken;
     }
 
     private UserDto mapToUserDto(User user, String departmentName) {

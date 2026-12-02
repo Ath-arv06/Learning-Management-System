@@ -85,13 +85,13 @@ export const AdminLayout: React.FC = () => {
                 `flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
                   isActive
                     ? 'bg-purple-600 text-white font-semibold shadow-md shadow-purple-600/30'
-                    : 'text-slate-400 hover:bg-slate-900 hover:text-white'
+                    : 'text-[#355C7D] hover:bg-[#F8B195]/25 hover:text-[#2A4A65]'
                 }`
               }
             >
               {({ isActive }) => (
                 <div className="flex items-center space-x-3">
-                  <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                  <item.icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#C06C84]'}`} />
                   <span>{item.name}</span>
                 </div>
               )}

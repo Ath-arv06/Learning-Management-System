@@ -114,8 +114,8 @@ export const StudentDashboardPage: React.FC = () => {
       </div>
 
       {/* 4 KPI Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#F8B195]/40 shadow-sm flex items-center space-x-4">
           <div className="w-11 h-11 rounded-xl bg-[#355C7D]/10 text-[#355C7D] flex items-center justify-center shrink-0">
             <BookOpen className="w-5 h-5" />
           </div>

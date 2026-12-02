@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { apiClient } from '../../lib/api-client';
+import { apiClient, clearAuthToken } from '../../lib/api-client';
 import { User, UserRole } from '../../types/auth';
 
 interface AuthContextType {
@@ -34,6 +34,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       await apiClient.post('/auth/logout');
     } finally {
+      clearAuthToken();
       setUser(null);
     }
   };
