@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Generated / wrapper scripts
+*.bat text eol=crlf linguist-generated
+*.cmd text eol=crlf linguist-generated
+mvnw linguist-generated
+mvnw.cmd linguist-generated
+package-lock.json linguist-generated
+*.lock linguist-generated
+*.tsbuildinfo linguist-generated
+
+# Documentation & presentation artifacts (prevent HTML/Markdown from skewing Language stats)
+docs/** linguist-documentation
+*.md linguist-documentation

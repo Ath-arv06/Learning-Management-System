@@ -1,8 +1,16 @@
 # 🎓 Opt-Out — University Learning Management System (LMS)
 
-A professional, secure, scalable, and modular **University Learning Management System** built for modern colleges and higher education institutions.
+![Java](https://img.shields.io/badge/Java-21_LTS-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4_LTS-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Railway](https://img.shields.io/badge/Live_on-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)
 
-Designed with clean architecture, strict role separation, enterprise-grade security, Jakarta Servlet + Spring Boot 3.4 backend, MySQL 8.4 relational database with Flyway migrations, and server-orchestrated **Google Gemini AI** learning assistance.
+A professional, secure, scalable, and responsive **University Learning Management System** built for modern colleges and higher education institutions across mobile, tablet, and desktop devices.
+
+Designed with clean architecture, strict role separation, enterprise-grade security, Jakarta Servlet + Spring Boot 3.4 backend, MySQL 8.4 relational database with Flyway migrations (`V1`–`V15`), and server-orchestrated **Google Gemini AI** learning assistance.
 
 🌐 **Live Cloud Deployment**: [https://optout.up.railway.app](https://optout.up.railway.app/)  
 
@@ -11,26 +19,25 @@ Designed with clean architecture, strict role separation, enterprise-grade secur
 
 ## 🌟 Portals & Capabilities
 
-The system features three distinct, role-dedicated portals:
+The system features three distinct, role-dedicated, mobile-responsive portals:
 
 ### 1. 👨‍🎓 Student Portal (`/student`)
-- **Academic Dashboard**: Cumulative GPA, total credits earned, enrolled courses, attendance rate, and upcoming deadlines.
-- **Classroom Player**: Streaming video lectures, lecture notes, downloadable PDFs, and lesson completion tracking.
+- **Academic Dashboard**: Cumulative GPA, total credits earned, enrolled courses with live lesson-based progress bars, real-time attendance rate, and upcoming deadlines.
+- **Classroom Player & Post-Video Quiz**: Streaming YouTube video lectures with full lecture descriptions, downloadable PDFs, lesson completion tracking, an interactive **In-Class AI Assistant** (video summarization + doubt solving), and a **5-question post-video check-in quiz**.
 - **Assessments & Assignments**: Assignment submission (solution notes + repository links), timed quizzes with auto-grading, and rubric feedback.
-- **Schedule & Grades**: Interactive weekly timetable, academic notices, and course-wise grade breakdown.
+- **Schedule, Grades & Profile**: Interactive weekly timetable, course-wise grade breakdown, and student profile editing with gallery or live camera photo upload.
 - **Certificates & Discussions**: Cryptographically verified SHA-256 completion certificates and course discussion forums.
-- **AI Learning Assistant**: Context-aware Gemini AI tutor grounded in enrolled course materials.
 
 ### 2. 👩‍🏫 Instructor Portal (`/instructor`)
 - **Curriculum Studio**: Modular course structure (Modules, Lessons, Videos, PDF slides) and course announcement publisher.
 - **Evaluation Queue**: Split-screen grading view with rubric scoring and written feedback.
-- **Attendance & Analytics**: Session attendance register (`PRESENT` / `LATE` / `ABSENT`), grade distribution histograms, and at-risk student alerts.
+- **Real-Time Attendance & Analytics**: Session attendance register (`PRESENT` / `LATE` / `ABSENT`), live grade distribution histograms, and automated at-risk student alerts.
 - **AI Teaching Assistant**: Automated quiz question generator with pedagogical explanations.
 
 ### 3. 🛡️ Administrator Portal (`/admin`)
-- **Institutional Governance**: University departments, course directory, academic terms (`FALL-2025`, `SPRING-2026`, `FALL-2026`), and institutional announcements.
-- **Identity & Access Management**: User directory across Students, Instructors, and Administrators with role/status controls.
-- **System Telemetry & Audit**: Live health status, Flyway schema migration history (`V1`–`V9`), and demo security audit logs.
+- **Institutional Governance**: 8 Academic Departments (`CSE`, `AI_DS`, `IT`, `ECE`, `MECH`, `BUS`, `CIVIL`, `EEE`) with department-mapped courses and unique YouTube lectures, academic terms (`FALL-2025`, `SPRING-2026`, `FALL-2026`), and institutional announcements.
+- **Identity & Access Management**: User directory across Students, Instructors, and Administrators with role filters, search, and full **View & Update Details** modals for student and faculty profiles.
+- **System Telemetry & Audit**: Live health status, Flyway schema migration history (`V1`–`V15`), and security audit logs.
 
 ---
 
@@ -75,7 +82,7 @@ Learning-Management-System/
 | Component | Technology | Description |
 | :--- | :--- | :--- |
 | **Backend & Servlets** | Java 21 LTS, Spring Boot 3.4.0, Embedded Tomcat | Jakarta `HttpServlet` (`LmsDiagnosticServlet`), `DispatcherServlet`, `OncePerRequestFilter` |
-| **Database & Pool** | MySQL 8.4 LTS, HikariCP | 3NF normalized schema, InnoDB, Flyway automated migrations (`V1`–`V9`) |
+| **Database & Pool** | MySQL 8.4 LTS, HikariCP | 3NF normalized schema, InnoDB, Flyway automated migrations (`V1`–`V15`) |
 | **Data Access** | Spring Data JPA (Hibernate 6) & `JdbcTemplate` | Entity repositories + optimized institutional/reporting queries |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS | Responsive 3-portal UI, Recharts analytics, Lucide icons |
 | **AI Gateway** | Google Gemini API | Server-brokered Q&A and faculty question generation |
