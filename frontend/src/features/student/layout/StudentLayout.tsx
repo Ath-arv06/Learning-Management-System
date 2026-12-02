@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 import {
   LayoutDashboard,
@@ -13,12 +13,20 @@ import {
   Search,
   CheckCircle,
   MessageSquare,
-  User as UserIcon
+  User as UserIcon,
+  Menu,
+  X
 } from 'lucide-react';
 
 export const StudentLayout: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -41,11 +49,31 @@ export const StudentLayout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FDF8F6] flex">
+      {/* Mobile Sidebar Backdrop */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-sm lg:hidden"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
+
       {/* Warm Peach-Dusk Sidebar */}
-      <aside className="w-60 bg-gradient-to-b from-[#F8B195]/30 via-[#FDF2EE] to-[#F3E7EE] text-[#355C7D] border-r border-[#F8B195]/50 flex flex-col fixed inset-y-0 z-30 shadow-sm">
+      <aside
+        className={`w-64 lg:w-60 bg-gradient-to-b from-[#F8B195]/30 via-[#FDF2EE] to-[#F3E7EE] text-[#355C7D] border-r border-[#F8B195]/50 flex flex-col fixed inset-y-0 left-0 z-40 shadow-sm transform transition-transform duration-200 ease-out ${
+          mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        }`}
+      >
         {/* Brand */}
-        <div className="h-20 px-5 flex items-center border-b border-[#F8B195]/40">
+        <div className="h-20 px-5 flex items-center justify-between border-b border-[#F8B195]/40">
           <img src="/logo.png" alt="Opt-Out LMS" className="h-11 w-auto object-contain" />
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Close navigation"
+            className="lg:hidden p-1.5 rounded-lg text-[#355C7D] hover:bg-[#F8B195]/30"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         {/* Navigation Links */}
@@ -93,19 +121,29 @@ export const StudentLayout: React.FC = () => {
       </aside>
 
       {/* Main Content Area */}
-      <div className="pl-60 flex-1 flex flex-col min-h-screen">
+      <div className="lg:pl-60 flex-1 flex flex-col min-h-screen min-w-0">
         {/* Top Header Bar */}
-        <header className="h-16 bg-white/90 backdrop-blur-md border-b border-[#F8B195]/30 sticky top-0 z-20 px-8 flex items-center justify-between">
-          <div className="relative w-80">
-            <Search className="w-4 h-4 text-[#C06C84] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search courses..."
-              className="w-full pl-10 pr-4 py-2 text-sm bg-[#FDF8F6] border border-[#F8B195]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F67280]/25 focus:border-[#C06C84] transition-all placeholder:text-slate-400"
-            />
+        <header className="h-16 bg-white/90 backdrop-blur-md border-b border-[#F8B195]/30 sticky top-0 z-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-label="Open navigation"
+              className="lg:hidden p-2 rounded-xl text-[#355C7D] hover:bg-[#F8B195]/20 shrink-0"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <div className="relative flex-1 max-w-xs sm:max-w-sm">
+              <Search className="w-4 h-4 text-[#C06C84] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search courses..."
+                className="w-full pl-10 pr-4 py-2 text-sm bg-[#FDF8F6] border border-[#F8B195]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F67280]/25 focus:border-[#C06C84] transition-all placeholder:text-slate-400"
+              />
+            </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4 shrink-0">
             <div className="hidden sm:flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 bg-[#F8B195]/20 text-[#355C7D] rounded-full border border-[#F8B195]/50">
               <span>Spring 2026 Term</span>
             </div>
@@ -134,7 +172,7 @@ export const StudentLayout: React.FC = () => {
         </header>
 
         {/* Nested View Content */}
-        <main className="flex-1 p-7">
+        <main className="flex-1 p-4 sm:p-6 lg:p-7">
           <Outlet />
         </main>
       </div>
